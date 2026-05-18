@@ -73,6 +73,16 @@ Mixpanel has set default automatic configurations, seen below. If required, plea
 2. **Confidence Threshold**: 95%
 3. **Experiment Start Date**: Date of the first user exposed to the experiment
 
+### Variant Values
+
+Each variant can optionally carry a **value** in addition to its name, either a **string** or a **JSON** object. The variant name is what your code switches on to render the right experience. The value is configuration data the SDK returns alongside the assignment (e.g., a CTA label, a feature config object).
+
+- The value type is chosen once per flag. Every variant in the flag must use the same type, either all string or all JSON.
+- JSON values are validated when you save the flag; values that don't parse are rejected.
+- Each variant's value has a 32 KB size limit.
+
+This is the same mechanism used by [Dynamic Config](/docs/featureflags#types-of-feature-flags) flags, now available on Experiment flags as well.
+
 ### Changing Settings Mid-Experiment
 
 Mixpanel analyzes your experiment on the fly, so you can adjust settings at any time if needed. If you notice a configuration mistake - like selecting Frequentist when you meant Sequential - feel free to correct it, even if the experiment has been running for weeks.
