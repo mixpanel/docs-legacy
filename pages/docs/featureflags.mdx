@@ -404,6 +404,10 @@ Feature Flag rollouts may include configuration that references data groups in a
 "Assignment Key" of a flag, both the source and destination projects _must_ include the referenced data group in order to duplicate or push changes.
 If the assignment key is _not_ present in the destination project, the operation will fail.
 
+<Callout type="info">
+  **Billing across projects:** You aren't double-charged for using the same feature flag across multiple projects. Mixpanel charges based on active feature flag keys, so the same flag-key shared across projects is counted once.
+</Callout>
+
 ## Feature Flagging Pricing FAQ
 
 <Callout type="info">
