@@ -259,7 +259,7 @@ You can also add the experiment breakdowns and filters directly in a report via 
 
 ## Multiple Environments
 
-Multiple Environments lets you treat separate Mixpanel projects as development, staging, and production environments for the same experiment. Build and iterate on an experiment in one project, then push it to another project when you're ready — without recreating it by hand. Linked experiments stay connected so you can continue pushing updates over time.
+Multiple Environments lets you treat separate Mixpanel projects as development, staging, and production environments for the same experiment or feature flag. Build and iterate on an experiment (and its underlying flag) in one project, then push it to another project when you're ready — without recreating it by hand. Linked experiments and flags stay connected so you can continue pushing updates over time.
 
 ### Other Environments Selector
 
@@ -283,7 +283,7 @@ Once duplicated, the new experiment is linked to the original and can be managed
 
 #### Feature Flags
 
-If an experiment is linked to a **Mixpanel** Feature Flag, the underlying flag cannot be duplicated on its own from the Feature Flags page — use the experiment's Duplicate flow to copy the experiment and flag together. If your experiment uses a **third-party** flag instead (e.g., LaunchDarkly, Statsig), you can duplicate the experiment directly; no flag duplication step is involved.
+If an experiment is linked to a **Mixpanel** Feature Flag, the underlying flag cannot be duplicated on its own from the Feature Flags page — use the experiment's Duplicate flow to copy the experiment and flag together. If your experiment uses a **third-party** flag instead, you can duplicate the experiment directly; no flag duplication step is involved.
 
 When duplicating an experiment that is linked to a Mixpanel Flag to another project, you will be prompted to confirm whether you also want to duplicate the linked flag. If you do, the new experiment will be linked to the new flag, and the new flag will also appear in the "Other Environments" menu of the original flag.
 
