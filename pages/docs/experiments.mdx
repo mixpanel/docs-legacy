@@ -259,36 +259,35 @@ You can also add the experiment breakdowns and filters directly in a report via 
 
 ## Multiple Environments
 
+Multiple Environments lets you treat separate Mixpanel projects as development, staging, and production environments for the same experiment. Build and iterate on an experiment in one project, then push it to another project when you're ready — without recreating it by hand. Linked experiments stay connected so you can continue pushing updates over time.
+
 ### Other Environments Selector
 
-The "Other Environments" selector will appear under the "Settings" tab of a feature flag. This panel allows the user
-to manage changes between Experiments across different projects. This enables users to use a Mixpanel project as a development environments
-where they can create and make changes to an experiment, and select another project to push those changes to.
+The "Other Environments" selector appears under the **Configuration** tab of an experiment, inside the **More** section. This panel lets you manage an experiment's links to copies of itself in other projects.
 
 #### Pushing changes
-When pushing changes to a linked experiment, the source experiment will push all info to the destination flag. All other changes on the destination experiment will
-be overwritten.
+
+Pushing changes copies the full configuration of the source (original) experiment to the linked destination experiment in the other project. Any changes that exist only on the destination experiment will be overwritten.
 
 #### Other Environments Menu
 
-This menu displays a list of the linked experiment that exist in other projects. From here, you can manage the other experiments. This menu allows you
-to navigate to the linked experiment, push changes that have occurred to the linked experiment, or remove the connection.
+This menu lists the experiments in other projects that are linked to the current experiment. From here, you can navigate to a linked experiment, push the source experiment's current configuration to it, or remove the connection.
 
 #### Duplicate To Project
 
-A user can duplicate an experiment to other projects. You may not use this experiment for duplicating to the same project (use the existing duplicate flow instead).
-Once a user has duplicated an experiment to another project, they will be able to manage the connection from within the "Other Environments" menu.
+To duplicate an experiment to another project, open the experiment's overflow (`...`) menu in the top-right of the experiment page and select **Duplicate**. In the dialog, choose the destination project.
+
+This flow is for duplicating across projects only — to duplicate within the same project, use the same **Duplicate** option and leave the current project selected (this is also the standard in-project duplicate behavior).
+
+Once duplicated, the new experiment is linked to the original and can be managed from the "Other Environments" menu.
 
 #### Feature Flags
 
-If an experiment is linked to a Mixpanel Feature Flag, you can manage both from within the Experiments "Other Environments" menu.
+If an experiment is linked to a **Mixpanel** Feature Flag, the underlying flag cannot be duplicated on its own from the Feature Flags page — use the experiment's Duplicate flow to copy the experiment and flag together. If your experiment uses a **third-party** flag instead (e.g., LaunchDarkly, Statsig), you can duplicate the experiment directly; no flag duplication step is involved.
 
-When duplicating an experiment that is linked to a Mixpanel Flag to another project, you will be prompted to confirm whether or not you
-would also like to duplicate the linked flag. If you choose to do so, the new experiment will be linked to the new flag. The new flag will
-also appear in the "Other Environments" menu for the original flag; they will be linked.
+When duplicating an experiment that is linked to a Mixpanel Flag to another project, you will be prompted to confirm whether you also want to duplicate the linked flag. If you do, the new experiment will be linked to the new flag, and the new flag will also appear in the "Other Environments" menu of the original flag.
 
-When pushing changes to a project, if both the destination and source experiments are linked to flags that are ALSO linked, (i.e. you choose
-to duplicate the flag as well), you may choose to push any changes that have occurred in the source flag to the destination projects flag.
+When pushing changes, if both the source and destination experiments are linked to flags that are also linked (i.e., you chose to duplicate the flag as well), you can choose to push any changes from the source flag to the destination project's flag at the same time.
 
 ## Advanced Statistical Methods
 
