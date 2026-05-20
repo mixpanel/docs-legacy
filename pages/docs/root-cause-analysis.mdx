@@ -16,21 +16,11 @@ Mixpanel's **AI-Powered Root Cause Analysis (RCA)** feature does that work for y
 
 When you run an RCA, Mixpanel will immediately launch a new board, then expose its reasoning as it works through the data:
 1. **Validates the anomaly.** The agent first investigates there really is a meaningful change to explain.
-2. **Selects properties to analyze.** RCA combines properties you've prioritized for your project with properties Mixpanel suggests based on the event being analyzed.
+2. **Selects properties to analyze.** RCA combines properties you've prioritized for your project with properties Mixpanel suggests based on the event being analyzed. An LLM agent picks a subset of those properties to break down on each round, spreading picks across plausible cause categories (acquisition, audience, platform, data quality, user identity) and filtering out high-cardinality identifiers and near-duplicate properties. It also factors in your project's business context and any custom RCA settings.
 3. **Runs breakdown queries.** The agent runs the breakdowns it needs to find which dimensions actually moved.
 4. **Streams cards into a Board.** As each step finishes, a new card appears on the RCA Board — you'll see a live progress banner at the top while the agent is still working.
 5. **Writes an interpretation.** When the analysis is complete, the Board includes contribution factor analysis, ranked dimensions, an AI-written interpretation of what likely caused the change, a confidence level, and AI-suggested next steps.
 6. **Asks for feedback.** Every generated Board includes a thumbs-up / thumbs-down feedback widget so you can tell us when RCA got it right (or didn't). Feedback drives quality improvements.
-
-## How RCA picks properties to investigate
-
-RCA doesn't break down on every property at once. Instead, an LLM agent picks a subset of properties to investigate, runs those breakdowns, and uses what it learns to choose the next subset in the following round. Property selection has a few moving parts:
-
-- **A pre-ranked candidate list.** Before the agent runs, RCA ranks the event's properties. Properties you've prioritized in your project's AI Settings come first, followed by other event properties ordered by how frequently they appear on the event.
-- **Filters for unhelpful properties.** High-cardinality identifiers like user IDs, session IDs, and request IDs are excluded, and overlapping concepts (for example, several geo properties that describe the same thing) are deduplicated so the agent doesn't burn a round on a near-duplicate.
-- **Coverage across plausible cause categories.** Within each round, the agent spreads its picks across categories such as acquisition source, audience, platform, data quality, and user identity, rather than concentrating on a single category. This lets a single round narrow the cause space broadly before going deeper in the next round.
-- **Project and organization context.** The agent factors in business context from your project and organization, along with any custom guidance you've added in your RCA settings. This context can promote properties that are especially relevant to your business and shape how the agent interprets what it sees.
-- **Findings come from standout segments.** Properties where one segment moved noticeably more than the others become contribution factor findings on the Board. Properties where the change was distributed evenly across segments are still queried, but typically don't surface as a top finding because no single segment stood out.
 
 ## Where to launch RCA
 
