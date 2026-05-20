@@ -1,4 +1,4 @@
 export default {
-    "hierachical-groups.md": "Hierarchical Groups",
+    "hierachical-groups": "Hierarchical Groups",
     "standard-group-analytics": "Standard Groups"
 }
