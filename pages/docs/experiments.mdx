@@ -79,6 +79,24 @@ Each variant can optionally carry a **value** in addition to its name — either
 
 For example, a variant named `treatment` might carry a JSON object value like:
 
+```json
+{
+  "cta_text": "Limited time — Buy now",
+  "discount": 20,
+  "layout": "grid"
+}
+```
+
+Your client code reads the value from the SDK alongside the variant name. In the JavaScript SDK:
+
+```javascript
+const fallback = { cta_text: "Buy now", discount: 0, layout: "list" };
+const config = await mixpanel.flags.get_variant_value("checkout-promo", fallback);
+
+renderCheckout(config.cta_text, config.discount, config.layout);
+```
+
+See the [JavaScript Feature Flags guide](/docs/tracking-methods/sdks/javascript/javascript-flags) for the full SDK reference.
 
 ### Changing Settings Mid-Experiment
 
