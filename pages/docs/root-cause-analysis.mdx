@@ -17,7 +17,7 @@ Mixpanel's **AI-Powered Root Cause Analysis (RCA)** feature does that work for y
 When you run an RCA, Mixpanel immediately launches a new Board and exposes the agent's reasoning as it works:
 
 1. **Validates the anomaly.** Confirms there's a meaningful change to explain before going further.
-2. **Selects properties to analyze.** An LLM agent picks which properties to break down on, combining the ones you've prioritized in your project with properties Mixpanel suggests for the event. It spreads picks across plausible cause categories (acquisition, audience, platform, data quality, user identity), filters out high-cardinality identifiers and near-duplicates, and factors in your project's business context and any custom RCA settings.
+2. **Selects properties to analyze.** An LLM agent picks which properties to break down on, combining properties Mixpanel suggests for the event with any you've prioritized in [Custom RCA Settings](#custom-rca-settings). It spreads picks across plausible cause categories (acquisition, audience, platform, data quality, user identity), filters out high-cardinality identifiers and near-duplicates, and factors in your project's business context.
 3. **Runs breakdowns.** Executes the chosen breakdowns to see which segments actually moved.
 4. **Writes an interpretation.** Fills the Board with contribution factor analysis, ranked dimensions, an AI-written explanation of the likely cause, a confidence level, and suggested next steps.
 
