@@ -75,7 +75,7 @@
 /docs/features/revenue_analytics /guides/launch/revenue-analytics
 /docs/features/saved-behaviors /docs/features/saved-metrics-and-behaviors
 /docs/features/session-replay /docs/session-replay
-/docs/feature-flags/runtime-events /docs/feature-flags
+/docs/feature-flags/runtime-events /docs/featureflags
 /docs/formulas /changelogs/2023-09-19-formulas
 /docs/funnels /docs/reports/funnels
 /docs/getting-started /docs/what-is-mixpanel
