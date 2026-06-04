@@ -31,51 +31,29 @@ Click '+ Create New' button in your side navigation bar. At the bottom of the 'A
     Don't see this button? Agentic Automations are in beta. If you'd like access, please reach out to your Mixpanel account team to join the waitlist.
 </Callout>
 
-{<h3>Pick the metric to monitor</h3>}
-
-Choose any Insights-style event metric — sums, counts, or unique counts over an event you've already instrumented. The agent will use the metric's existing definition as the source of truth for what it watches.
-
 {<h3>Pick a cadence</h3>}
 
 Digests can be delivered daily, weekly, or monthly. Pick the rhythm that matches how your team operates — daily is a good default for most active KPIs.
 
-{<h3>Pick a delivery channel</h3>}
+{<h3>Pick the metric to monitor</h3>}
 
-Digests can land in Slack or email. Slack delivery requires the [Slack integration](/docs/features/slack-integration) to be configured for your project.
+Choose any Insights-style event metric — sums, counts, or unique counts over an event you've already instrumented. The agent will use the metric's existing definition as the source of truth for what it watches.
 
-{<h3>Add instructions (optional)</h3>}
+{<h3>Add instructions</h3>}
 
 Use the **Instructions** field to tell the agent how to interpret results and what to call out. For example: "Flag anything that deviates more than 2 standard deviations from the 30-day average" or "Focus on week-over-week change, not absolute values."
 
 Instructions shape the digest's commentary, not the underlying query. The agent runs a single, fixed query based on the metric you selected. It cannot run additional queries, pull in other metrics, or take actions. Instructions guide how the agent frames its summary: which comparisons to emphasize, what thresholds matter to you, and what language to use when describing shifts.
 
-If you leave this field blank, the agent writes a general-purpose summary based on what it sees in the data.
+{<h3>Pick a delivery channel</h3>}
+
+Digests can land in Slack or email. Slack delivery requires the [Slack integration](/docs/features/slack-integration) to be configured for your project.
 
 {<h3>Save the Automation</h3>}
 
 The agent runs on schedule — your first digest arrives at the next cadence boundary. You can pause, edit, or delete the Automation at any time.
 
 </Steps>
-
-### What's in a digest
-
-- A short summary of what the metric did in the last window vs. baseline.
-- Any shifts the agent considers notable, with the agent's reasoning.
-
-### How instructions affect digests
-
-The Instructions field gives you control over the tone and focus of each digest. Here's what it can and can't do:
-
-**What instructions control:**
-- Which comparisons the agent emphasizes (e.g., week-over-week vs. month-over-month)
-- What thresholds or baselines the agent uses to decide something is "notable"
-- How the agent frames its summary (e.g., technical detail vs. executive brevity)
-
-**What instructions don't control:**
-- The underlying metric query. That's determined by the metric you selected during setup.
-- The agent cannot run follow-up queries, break down by new properties, or pull in other metrics. It works with the single query result it's given.
-
-Good instructions are specific. Instead of "tell me if something looks off," try "flag any day where the value drops more than 15% compared to the same day last week."
 
 ## Limits
 
