@@ -1,3 +1,3 @@
 export default {
-    "auth-log-reference": "Audit Log Reference"
+    "audit-log-reference": "Audit Log Reference"
 };
