@@ -4,834 +4,212 @@ Mixpanel's Audit Log tracks activity within your organization and projects, prov
 
 For an overview of the Audit Log — how to access it in the UI, retention by plan, the CSV export workflow, and FAQ — see the [Audit Log overview](https://docs.mixpanel.com/docs/access-security/audit-log).
 
-The events Mixpanel records are listed under [Events](#events). The **Available Since** date on each event is the first calendar day on which the event is available.
-
+The events Mixpanel records are listed below. The **Available Since** date on each event is the first calendar day on which the event is available.
 
 ## Events
 
 ### Alerts
 
-#### Alert Created
-
-- **Type:** `alert.created`
-- **Available Since:** February 1, 2026
-
-A new alert was created on a report.
-
-#### Alert Deleted
-
-- **Type:** `alert.deleted`
-- **Available Since:** February 1, 2026
-
-An alert was removed.
-
-#### Alert Modified
-
-- **Type:** `alert.updated`
-- **Available Since:** February 1, 2026
-
-An existing alert's settings were changed.
-
-#### Alert Triggered
-
-- **Type:** `alert.triggered`
-- **Available Since:** February 7, 2026
-
-An alert condition was met and triggered.
+| Event Type        | Display Name    | Description                                | Scope                    | Available Since  |
+| ----------------- | --------------- | ------------------------------------------ | ------------------------ | ---------------- |
+| `alert.created`   | Alert Created   | A new alert was created on a report.       | Project and organization | February 1, 2026 |
+| `alert.deleted`   | Alert Deleted   | An alert was removed.                      | Project and organization | February 1, 2026 |
+| `alert.updated`   | Alert Modified  | An existing alert's settings were changed. | Project and organization | February 1, 2026 |
+| `alert.triggered` | Alert Triggered | An alert condition was met and triggered.  | Project and organization | February 7, 2026 |
 
 ### Billing Info
 
-#### Billing Invoice Preferences Updated
-
-- **Type:** `billing_info.receipt_preferences_updated`
-- **Available Since:** May 20, 2026
-
-Billing invoice preferences were updated.
-
-#### Billing Payment Information Updated
-
-- **Type:** `billing_info.payment_info_updated`
-- **Available Since:** May 20, 2026
-
-Billing payment information was modified.
-
-#### Billing Tax Information Updated
-
-- **Type:** `billing_info.tax_info_updated`
-- **Available Since:** May 20, 2026
-
-Billing tax information was modified.
+| Event Type                                 | Display Name                        | Description                               | Scope             | Available Since |
+| ------------------------------------------ | ----------------------------------- | ----------------------------------------- | ----------------- | --------------- |
+| `billing_info.receipt_preferences_updated` | Billing Invoice Preferences Updated | Billing invoice preferences were updated. | Organization only | May 20, 2026    |
+| `billing_info.payment_info_updated`        | Billing Payment Information Updated | Billing payment information was modified. | Organization only | May 20, 2026    |
+| `billing_info.tax_info_updated`            | Billing Tax Information Updated     | Billing tax information was modified.     | Organization only | May 20, 2026    |
 
 ### Boards
 
-#### Board Created
-
-- **Type:** `board.created`
-- **Available Since:** April 5, 2026
-
-A new board was created.
-
-#### Board Deleted
-
-- **Type:** `board.deleted`
-- **Available Since:** April 5, 2026
-
-A board was permanently removed.
-
-#### Board Duplicated
-
-- **Type:** `board.duplicated`
-- **Available Since:** April 5, 2026
-
-A copy of an existing board was created.
-
-#### Board Exported
-
-- **Type:** `board.exported`
-- **Available Since:** April 5, 2026
-
-Board data was exported.
-
-#### Board Shared
-
-- **Type:** `board.shared`
-- **Available Since:** April 5, 2026
-
-A board was shared with users or teams.
-
-#### Board Subscription Created
-
-- **Type:** `board_subscription.created`
-- **Available Since:** April 5, 2026
-
-A scheduled board email subscription was set up.
-
-#### Board Subscription Deleted
-
-- **Type:** `board_subscription.deleted`
-- **Available Since:** April 5, 2026
-
-A board subscription was removed.
-
-#### Board Unshared
-
-- **Type:** `board.unshared`
-- **Available Since:** April 5, 2026
-
-Sharing access to a board was revoked.
-
-#### Board Updated
-
-- **Type:** `board.updated`
-- **Available Since:** April 5, 2026
-
-Board settings or content were modified.
-
-#### Public Board Access Updated
-
-- **Type:** `board.public_access_updated`
-- **Available Since:** April 5, 2026
-
-Public sharing settings for a board were changed.
+| Event Type                    | Display Name                | Description                                       | Scope                    | Available Since |
+| ----------------------------- | --------------------------- | ------------------------------------------------- | ------------------------ | --------------- |
+| `board.created`               | Board Created               | A new board was created.                          | Project and organization | April 5, 2026   |
+| `board.deleted`               | Board Deleted               | A board was permanently removed.                  | Project and organization | April 5, 2026   |
+| `board.duplicated`            | Board Duplicated            | A copy of an existing board was created.          | Project and organization | April 5, 2026   |
+| `board.exported`              | Board Exported              | Board data was exported.                          | Project and organization | April 5, 2026   |
+| `board.shared`                | Board Shared                | A board was shared with users or teams.           | Project and organization | April 5, 2026   |
+| `board_subscription.created`  | Board Subscription Created  | A scheduled board email subscription was set up.  | Project and organization | April 5, 2026   |
+| `board_subscription.deleted`  | Board Subscription Deleted  | A board subscription was removed.                 | Project and organization | April 5, 2026   |
+| `board.unshared`              | Board Unshared              | Sharing access to a board was revoked.            | Project and organization | April 5, 2026   |
+| `board.updated`               | Board Updated               | Board settings or content were modified.          | Project and organization | April 5, 2026   |
+| `board.public_access_updated` | Public Board Access Updated | Public sharing settings for a board were changed. | Project and organization | April 5, 2026   |
 
 ### Cohorts
 
-#### Cohort Created
-
-- **Type:** `cohort.created`
-- **Available Since:** April 5, 2026
-
-A new cohort was created.
-
-#### Cohort Deleted
-
-- **Type:** `cohort.deleted`
-- **Available Since:** April 5, 2026
-
-A cohort was removed.
-
-#### Cohort Shared
-
-- **Type:** `cohort.shared`
-- **Available Since:** April 5, 2026
-
-A cohort was shared with users or teams.
-
-#### Cohort Sync Created
-
-- **Type:** `cohort_sync.created`
-- **Available Since:** May 20, 2026
-
-A new cohort sync integration was configured.
-
-#### Cohort Sync Updated
-
-- **Type:** `cohort_sync.updated`
-- **Available Since:** May 20, 2026
-
-Cohort sync settings were modified.
-
-#### Cohort Unshared
-
-- **Type:** `cohort.unshared`
-- **Available Since:** April 5, 2026
-
-Sharing access to a cohort was revoked.
-
-#### Cohort Updated
-
-- **Type:** `cohort.updated`
-- **Available Since:** April 5, 2026
-
-Cohort criteria or settings were modified.
+| Event Type            | Display Name        | Description                                   | Scope                    | Available Since |
+| --------------------- | ------------------- | --------------------------------------------- | ------------------------ | --------------- |
+| `cohort.created`      | Cohort Created      | A new cohort was created.                     | Project and organization | April 5, 2026   |
+| `cohort.deleted`      | Cohort Deleted      | A cohort was removed.                         | Project and organization | April 5, 2026   |
+| `cohort.shared`       | Cohort Shared       | A cohort was shared with users or teams.      | Project and organization | April 5, 2026   |
+| `cohort_sync.created` | Cohort Sync Created | A new cohort sync integration was configured. | Project and organization | May 20, 2026    |
+| `cohort_sync.updated` | Cohort Sync Updated | Cohort sync settings were modified.           | Project and organization | May 20, 2026    |
+| `cohort.unshared`     | Cohort Unshared     | Sharing access to a cohort was revoked.       | Project and organization | April 5, 2026   |
+| `cohort.updated`      | Cohort Updated      | Cohort criteria or settings were modified.    | Project and organization | April 5, 2026   |
 
 ### Custom Roles
 
-#### Custom Role Created
-
-- **Type:** `custom_role.created`
-- **Available Since:** April 5, 2026
-
-A new custom role was created.
-
-#### Custom Role Deleted
-
-- **Type:** `custom_role.deleted`
-- **Available Since:** April 5, 2026
-
-A custom role was deleted.
-
-#### Custom Role Updated
-
-- **Type:** `custom_role.updated`
-- **Available Since:** April 5, 2026
-
-A custom role's permissions or settings were modified.
+| Event Type            | Display Name        | Description                                            | Scope                    | Available Since |
+| --------------------- | ------------------- | ------------------------------------------------------ | ------------------------ | --------------- |
+| `custom_role.created` | Custom Role Created | A new custom role was created.                         | Project and organization | April 5, 2026   |
+| `custom_role.deleted` | Custom Role Deleted | A custom role was deleted.                             | Project and organization | April 5, 2026   |
+| `custom_role.updated` | Custom Role Updated | A custom role's permissions or settings were modified. | Project and organization | April 5, 2026   |
 
 ### Data Exports
 
-#### Audit Log Export Created
-
-- **Type:** `audit_log_export.created`
-- **Available Since:** April 5, 2026
-
-An audit log export was initiated.
-
-#### Audit Log Export Downloaded
-
-- **Type:** `audit_log_export.downloaded`
-- **Available Since:** April 5, 2026
-
-An audit log export file was downloaded.
-
-#### Events Exported
-
-- **Type:** `event_export.downloaded`
-- **Available Since:** April 5, 2026
-
-Event data was exported from the project.
-
-#### Profile Data Exported
-
-- **Type:** `profile_export.downloaded`
-- **Available Since:** April 5, 2026
-
-User profile data was exported.
-
-#### Raw Event Export Requested
-
-- **Type:** `raw_event_export.requested`
-- **Available Since:** May 20, 2026
-
-A raw event export was requested.
-
-#### User Data Export Requested
-
-- **Type:** `user_data_export.created`
-- **Available Since:** April 5, 2026
-
-A user data export request was submitted.
+| Event Type                    | Display Name                | Description                               | Scope                    | Available Since |
+| ----------------------------- | --------------------------- | ----------------------------------------- | ------------------------ | --------------- |
+| `audit_log_export.created`    | Audit Log Export Created    | An audit log export was initiated.        | Project and organization | April 5, 2026   |
+| `audit_log_export.downloaded` | Audit Log Export Downloaded | An audit log export file was downloaded.  | Project and organization | April 5, 2026   |
+| `event_export.downloaded`     | Events Exported             | Event data was exported from the project. | Project and organization | April 5, 2026   |
+| `profile_export.downloaded`   | Profile Data Exported       | User profile data was exported.           | Project and organization | April 5, 2026   |
+| `raw_event_export.requested`  | Raw Event Export Requested  | A raw event export was requested.         | Project and organization | May 20, 2026    |
+| `user_data_export.created`    | User Data Export Requested  | A user data export request was submitted. | Project and organization | April 5, 2026   |
 
 ### Data Management
 
-#### Event Definition Created
-
-- **Type:** `event_definition.created`
-- **Available Since:** May 20, 2026
-
-A new event definition was created.
-
-#### Event Definition Deleted
-
-- **Type:** `event_definition.deleted`
-- **Available Since:** May 20, 2026
-
-An event definition was deleted.
-
-#### Event Definition Updated
-
-- **Type:** `event_definition.updated`
-- **Available Since:** May 20, 2026
-
-An event definition was modified.
-
-#### Event Deletion Canceled
-
-- **Type:** `event_deletion.canceled`
-- **Available Since:** April 5, 2026
-
-A pending event deletion request was canceled.
-
-#### Event Deletion Requested
-
-- **Type:** `event_deletion.created`
-- **Available Since:** April 5, 2026
-
-A request to delete events was submitted.
-
-#### Profile Deleted
-
-- **Type:** `profile.deleted`
-- **Available Since:** May 20, 2026
-
-A user profile was removed.
-
-Only tracked when initiated through the Mixpanel web application. API calls
-and direct updates using the Mixpanel SDK are not currently logged.
-
-#### Profile Updated
-
-- **Type:** `profile.updated`
-- **Available Since:** May 20, 2026
-
-A user profile was updated.
-
-Only tracked when initiated through the Mixpanel web application. API calls
-and direct updates using the Mixpanel SDK are not currently logged.
-
-#### Profiles Batch Deleted
-
-- **Type:** `profile.batch_deleted`
-- **Available Since:** May 20, 2026
-
-A batch of user profiles were removed.
-
-Only tracked when initiated through the Mixpanel web application. API calls
-and direct updates using the Mixpanel SDK are not currently logged.
-
-#### Profiles Batch Updated
-
-- **Type:** `profile.batch_updated`
-- **Available Since:** May 20, 2026
-
-A batch of user profiles were updated.
-
-Only tracked when initiated through the Mixpanel web application. API calls
-and direct updates using the Mixpanel SDK are not currently logged.
-
-#### Property Definition Created
-
-- **Type:** `property_definition.created`
-- **Available Since:** May 20, 2026
-
-A new property definition was created.
-
-#### Property Definition Updated
-
-- **Type:** `property_definition.updated`
-- **Available Since:** May 20, 2026
-
-A property definition was modified.
-
-#### User Data Deletion Canceled
-
-- **Type:** `user_data_deletion.canceled`
-- **Available Since:** April 5, 2026
-
-A pending user data deletion request was canceled.
-
-#### User Data Deletion Requested
-
-- **Type:** `user_data_deletion.created`
-- **Available Since:** April 5, 2026
-
-A request to delete user profile data was submitted.
+| Event Type                    | Display Name                 | Description                                                                                                                                                                            | Scope                    | Available Since |
+| ----------------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------- |
+| `event_definition.created`    | Event Definition Created     | A new event definition was created.                                                                                                                                                    | Project and organization | May 20, 2026    |
+| `event_definition.deleted`    | Event Definition Deleted     | An event definition was deleted.                                                                                                                                                       | Project and organization | May 20, 2026    |
+| `event_definition.updated`    | Event Definition Updated     | An event definition was modified.                                                                                                                                                      | Project and organization | May 20, 2026    |
+| `event_deletion.canceled`     | Event Deletion Canceled      | A pending event deletion request was canceled.                                                                                                                                         | Project and organization | April 5, 2026   |
+| `event_deletion.created`      | Event Deletion Requested     | A request to delete events was submitted.                                                                                                                                              | Project and organization | April 5, 2026   |
+| `profile.deleted`             | Profile Deleted              | A user profile was removed. Only tracked when initiated through the Mixpanel web application. API calls and direct updates using the Mixpanel SDK are not currently logged.            | Project and organization | May 20, 2026    |
+| `profile.updated`             | Profile Updated              | A user profile was updated. Only tracked when initiated through the Mixpanel web application. API calls and direct updates using the Mixpanel SDK are not currently logged.            | Project and organization | May 20, 2026    |
+| `profile.batch_deleted`       | Profiles Batch Deleted       | A batch of user profiles were removed. Only tracked when initiated through the Mixpanel web application. API calls and direct updates using the Mixpanel SDK are not currently logged. | Project and organization | May 20, 2026    |
+| `profile.batch_updated`       | Profiles Batch Updated       | A batch of user profiles were updated. Only tracked when initiated through the Mixpanel web application. API calls and direct updates using the Mixpanel SDK are not currently logged. | Project and organization | May 20, 2026    |
+| `property_definition.created` | Property Definition Created  | A new property definition was created.                                                                                                                                                 | Project and organization | May 20, 2026    |
+| `property_definition.updated` | Property Definition Updated  | A property definition was modified.                                                                                                                                                    | Project and organization | May 20, 2026    |
+| `user_data_deletion.canceled` | User Data Deletion Canceled  | A pending user data deletion request was canceled.                                                                                                                                     | Project and organization | April 5, 2026   |
+| `user_data_deletion.created`  | User Data Deletion Requested | A request to delete user profile data was submitted.                                                                                                                                   | Project and organization | April 5, 2026   |
 
 ### Data Pipelines
 
-#### Data Pipeline Created
-
-- **Type:** `data_pipeline.created`
-- **Available Since:** April 5, 2026
-
-A new data pipeline integration was set up.
-
-#### Data Pipeline Deleted
-
-- **Type:** `data_pipeline.deleted`
-- **Available Since:** April 5, 2026
-
-A data pipeline was removed.
-
-#### Data Pipeline Updated
-
-- **Type:** `data_pipeline.updated`
-- **Available Since:** April 5, 2026
-
-Data pipeline configuration was modified.
+| Event Type              | Display Name          | Description                                 | Scope                    | Available Since |
+| ----------------------- | --------------------- | ------------------------------------------- | ------------------------ | --------------- |
+| `data_pipeline.created` | Data Pipeline Created | A new data pipeline integration was set up. | Project and organization | April 5, 2026   |
+| `data_pipeline.deleted` | Data Pipeline Deleted | A data pipeline was removed.                | Project and organization | April 5, 2026   |
+| `data_pipeline.updated` | Data Pipeline Updated | Data pipeline configuration was modified.   | Project and organization | April 5, 2026   |
 
 ### Data Views
 
-#### Team Added to Data View
-
-- **Type:** `workspace.team_added`
-- **Available Since:** May 20, 2026
-
-A team was granted access to a data view.
-
-#### Team Removed from Data View
-
-- **Type:** `workspace.team_removed`
-- **Available Since:** May 20, 2026
-
-A team's data view access was revoked.
-
-#### User Added to Data View
-
-- **Type:** `workspace.user_added`
-- **Available Since:** May 20, 2026
-
-A user was granted access to a data view.
-
-#### User Removed from Data View
-
-- **Type:** `workspace.user_removed`
-- **Available Since:** May 20, 2026
-
-A user's data view access was revoked.
+| Event Type               | Display Name                | Description                               | Scope                    | Available Since |
+| ------------------------ | --------------------------- | ----------------------------------------- | ------------------------ | --------------- |
+| `workspace.team_added`   | Team Added to Data View     | A team was granted access to a data view. | Project and organization | May 20, 2026    |
+| `workspace.team_removed` | Team Removed from Data View | A team's data view access was revoked.    | Project and organization | May 20, 2026    |
+| `workspace.user_added`   | User Added to Data View     | A user was granted access to a data view. | Project and organization | May 20, 2026    |
+| `workspace.user_removed` | User Removed from Data View | A user's data view access was revoked.    | Project and organization | May 20, 2026    |
 
 ### Experiments
 
-#### Experiment Archived
-
-- **Type:** `experiment.archived`
-- **Available Since:** May 20, 2026
-
-An experiment was archived.
-
-#### Experiment Concluded
-
-- **Type:** `experiment.concluded`
-- **Available Since:** May 20, 2026
-
-An experiment was concluded.
-
-#### Experiment Created
-
-- **Type:** `experiment.created`
-- **Available Since:** May 20, 2026
-
-A new experiment was created.
-
-#### Experiment Decision Recorded
-
-- **Type:** `experiment.decided`
-- **Available Since:** May 20, 2026
-
-A decision was made on an experiment.
-
-#### Experiment Deleted
-
-- **Type:** `experiment.deleted`
-- **Available Since:** May 20, 2026
-
-An experiment was deleted.
-
-#### Experiment Duplicated
-
-- **Type:** `experiment.duplicated`
-- **Available Since:** May 20, 2026
-
-An experiment was duplicated.
-
-#### Experiment Launched
-
-- **Type:** `experiment.launched`
-- **Available Since:** May 20, 2026
-
-An experiment was launched.
-
-#### Experiment Restored
-
-- **Type:** `experiment.restored`
-- **Available Since:** May 20, 2026
-
-An archived experiment was restored.
-
-#### Experiment Updated
-
-- **Type:** `experiment.updated`
-- **Available Since:** May 20, 2026
-
-Experiment settings were modified.
+| Event Type              | Display Name                 | Description                           | Scope                    | Available Since |
+| ----------------------- | ---------------------------- | ------------------------------------- | ------------------------ | --------------- |
+| `experiment.archived`   | Experiment Archived          | An experiment was archived.           | Project and organization | May 20, 2026    |
+| `experiment.concluded`  | Experiment Concluded         | An experiment was concluded.          | Project and organization | May 20, 2026    |
+| `experiment.created`    | Experiment Created           | A new experiment was created.         | Project and organization | May 20, 2026    |
+| `experiment.decided`    | Experiment Decision Recorded | A decision was made on an experiment. | Project and organization | May 20, 2026    |
+| `experiment.deleted`    | Experiment Deleted           | An experiment was deleted.            | Project and organization | May 20, 2026    |
+| `experiment.duplicated` | Experiment Duplicated        | An experiment was duplicated.         | Project and organization | May 20, 2026    |
+| `experiment.launched`   | Experiment Launched          | An experiment was launched.           | Project and organization | May 20, 2026    |
+| `experiment.restored`   | Experiment Restored          | An archived experiment was restored.  | Project and organization | May 20, 2026    |
+| `experiment.updated`    | Experiment Updated           | Experiment settings were modified.    | Project and organization | May 20, 2026    |
 
 ### Feature Flags
 
-#### Feature Flag Archived
-
-- **Type:** `feature_flag.archived`
-- **Available Since:** May 20, 2026
-
-A feature flag was archived.
-
-#### Feature Flag Created
-
-- **Type:** `feature_flag.created`
-- **Available Since:** May 20, 2026
-
-A new feature flag was created.
-
-#### Feature Flag Deleted
-
-- **Type:** `feature_flag.deleted`
-- **Available Since:** May 20, 2026
-
-A feature flag was deleted.
-
-#### Feature Flag Duplicated
-
-- **Type:** `feature_flag.duplicated`
-- **Available Since:** May 20, 2026
-
-A feature flag was duplicated.
-
-#### Feature Flag Restored
-
-- **Type:** `feature_flag.restored`
-- **Available Since:** May 20, 2026
-
-An archived feature flag was restored.
-
-#### Feature Flag Updated
-
-- **Type:** `feature_flag.updated`
-- **Available Since:** May 20, 2026
-
-Feature flag settings were modified.
+| Event Type                | Display Name            | Description                            | Scope                    | Available Since |
+| ------------------------- | ----------------------- | -------------------------------------- | ------------------------ | --------------- |
+| `feature_flag.archived`   | Feature Flag Archived   | A feature flag was archived.           | Project and organization | May 20, 2026    |
+| `feature_flag.created`    | Feature Flag Created    | A new feature flag was created.        | Project and organization | May 20, 2026    |
+| `feature_flag.deleted`    | Feature Flag Deleted    | A feature flag was deleted.            | Project and organization | May 20, 2026    |
+| `feature_flag.duplicated` | Feature Flag Duplicated | A feature flag was duplicated.         | Project and organization | May 20, 2026    |
+| `feature_flag.restored`   | Feature Flag Restored   | An archived feature flag was restored. | Project and organization | May 20, 2026    |
+| `feature_flag.updated`    | Feature Flag Updated    | Feature flag settings were modified.   | Project and organization | May 20, 2026    |
 
 ### Organization Settings
 
-#### Organization AI Settings Changed
-
-- **Type:** `organization_spark_setting.updated`
-- **Available Since:** May 20, 2026
-
-Organization AI settings were updated.
-
-#### Organization Settings Changed
-
-- **Type:** `organization_setting.updated`
-- **Available Since:** May 20, 2026
-
-Organization settings were modified.
-
-#### Organization Two-Factor Auth Disabled
-
-- **Type:** `organization_access_security.twofactor_disabled`
-- **Available Since:** May 20, 2026
-
-Organization-wide two-factor authentication was disabled.
-
-#### Organization Two-Factor Auth Enabled
-
-- **Type:** `organization_access_security.twofactor_enabled`
-- **Available Since:** May 20, 2026
-
-Organization-wide two-factor authentication was enabled.
+| Event Type                                        | Display Name                          | Description                                               | Scope             | Available Since |
+| ------------------------------------------------- | ------------------------------------- | --------------------------------------------------------- | ----------------- | --------------- |
+| `organization_spark_setting.updated`              | Organization AI Settings Changed      | Organization AI settings were updated.                    | Organization only | May 20, 2026    |
+| `organization_setting.updated`                    | Organization Settings Changed         | Organization settings were modified.                      | Organization only | May 20, 2026    |
+| `organization_access_security.twofactor_disabled` | Organization Two-Factor Auth Disabled | Organization-wide two-factor authentication was disabled. | Organization only | May 20, 2026    |
+| `organization_access_security.twofactor_enabled`  | Organization Two-Factor Auth Enabled  | Organization-wide two-factor authentication was enabled.  | Organization only | May 20, 2026    |
 
 ### Project Settings
 
-#### Project Transferred
-
-- **Type:** `project.transferred`
-- **Available Since:** May 20, 2026
-
-A project was transferred to a different organization or owner.
+| Event Type            | Display Name        | Description                                                     | Scope                    | Available Since |
+| --------------------- | ------------------- | --------------------------------------------------------------- | ------------------------ | --------------- |
+| `project.transferred` | Project Transferred | A project was transferred to a different organization or owner. | Project and organization | May 20, 2026    |
 
 ### Reports
 
-#### Report Deleted
-
-- **Type:** `bookmark.deleted`
-- **Available Since:** April 5, 2026
-
-A saved report was removed.
-
-#### Report Moved
-
-- **Type:** `bookmark.moved`
-- **Available Since:** May 20, 2026
-
-A saved report was moved to a different location.
-
-#### Report Saved
-
-- **Type:** `bookmark.created`
-- **Available Since:** April 5, 2026
-
-A new report was saved to a dashboard.
-
-#### Report Screenshot Downloaded
-
-- **Type:** `bookmark.screenshot_downloaded`
-- **Available Since:** May 20, 2026
-
-A screenshot of a report was downloaded.
-
-#### Report Updated
-
-- **Type:** `bookmark.updated`
-- **Available Since:** April 5, 2026
-
-A saved report's configuration was changed.
+| Event Type                       | Display Name                 | Description                                       | Scope                    | Available Since |
+| -------------------------------- | ---------------------------- | ------------------------------------------------- | ------------------------ | --------------- |
+| `bookmark.deleted`               | Report Deleted               | A saved report was removed.                       | Project and organization | April 5, 2026   |
+| `bookmark.moved`                 | Report Moved                 | A saved report was moved to a different location. | Project and organization | May 20, 2026    |
+| `bookmark.created`               | Report Saved                 | A new report was saved to a dashboard.            | Project and organization | April 5, 2026   |
+| `bookmark.screenshot_downloaded` | Report Screenshot Downloaded | A screenshot of a report was downloaded.          | Project and organization | May 20, 2026    |
+| `bookmark.updated`               | Report Updated               | A saved report's configuration was changed.       | Project and organization | April 5, 2026   |
 
 ### Service Accounts
 
-#### Service Account Added to Project
-
-- **Type:** `service_account.added_to_project`
-- **Available Since:** April 5, 2026
-
-A service account was granted access to a project.
-
-#### Service Account Created
-
-- **Type:** `service_account.created`
-- **Available Since:** April 5, 2026
-
-A new service account was created.
-
-#### Service Account Deleted
-
-- **Type:** `service_account.deleted`
-- **Available Since:** April 5, 2026
-
-A service account was removed.
-
-#### Service Account Removed from Project
-
-- **Type:** `service_account.removed_from_project`
-- **Available Since:** April 5, 2026
-
-A service account's project access was revoked.
-
-#### Service Account Role Changed
-
-- **Type:** `service_account.role_changed`
-- **Available Since:** April 5, 2026
-
-A service account's role or permissions were modified.
+| Event Type                             | Display Name                         | Description                                            | Scope                    | Available Since |
+| -------------------------------------- | ------------------------------------ | ------------------------------------------------------ | ------------------------ | --------------- |
+| `service_account.added_to_project`     | Service Account Added to Project     | A service account was granted access to a project.     | Project and organization | April 5, 2026   |
+| `service_account.created`              | Service Account Created              | A new service account was created.                     | Organization only        | April 5, 2026   |
+| `service_account.deleted`              | Service Account Deleted              | A service account was removed.                         | Organization only        | April 5, 2026   |
+| `service_account.removed_from_project` | Service Account Removed from Project | A service account's project access was revoked.        | Project and organization | April 5, 2026   |
+| `service_account.role_changed`         | Service Account Role Changed         | A service account's role or permissions were modified. | Project and organization | April 5, 2026   |
 
 ### Teams
 
-#### Service Account Added to Team
-
-- **Type:** `team.service_account_added`
-- **Available Since:** May 20, 2026
-
-A service account was added to a team.
-
-#### Service Account Removed from Team
-
-- **Type:** `team.service_account_removed`
-- **Available Since:** May 20, 2026
-
-A service account was removed from a team.
-
-#### Team Created
-
-- **Type:** `team.created`
-- **Available Since:** May 20, 2026
-
-A new team was created.
-
-#### Team Deleted
-
-- **Type:** `team.deleted`
-- **Available Since:** May 20, 2026
-
-A team was deleted.
-
-#### Team Updated
-
-- **Type:** `team.updated`
-- **Available Since:** May 20, 2026
-
-Team settings were modified.
-
-#### User Added to Team
-
-- **Type:** `team.user_added`
-- **Available Since:** May 20, 2026
-
-A user was added to a team.
-
-#### User Removed from Team
-
-- **Type:** `team.user_removed`
-- **Available Since:** May 20, 2026
-
-A user was removed from a team.
+| Event Type                     | Display Name                      | Description                                | Scope             | Available Since |
+| ------------------------------ | --------------------------------- | ------------------------------------------ | ----------------- | --------------- |
+| `team.service_account_added`   | Service Account Added to Team     | A service account was added to a team.     | Organization only | May 20, 2026    |
+| `team.service_account_removed` | Service Account Removed from Team | A service account was removed from a team. | Organization only | May 20, 2026    |
+| `team.created`                 | Team Created                      | A new team was created.                    | Organization only | May 20, 2026    |
+| `team.deleted`                 | Team Deleted                      | A team was deleted.                        | Organization only | May 20, 2026    |
+| `team.updated`                 | Team Updated                      | Team settings were modified.               | Organization only | May 20, 2026    |
+| `team.user_added`              | User Added to Team                | A user was added to a team.                | Organization only | May 20, 2026    |
+| `team.user_removed`            | User Removed from Team            | A user was removed from a team.            | Organization only | May 20, 2026    |
 
 ### User Authentication
 
-#### User Enabled Two-Factor Auth
-
-- **Type:** `user.twofactor_enabled`
-- **Available Since:** April 5, 2026
-
-A user activated two-factor authentication.
-
-#### User Logged In
-
-- **Type:** `session.logged_in`
-- **Available Since:** April 5, 2026
-
-A user successfully logged into the organization.
-
-#### User Logged Out
-
-- **Type:** `session.logged_out`
-- **Available Since:** April 5, 2026
-
-A user logged out of the organization.
-
-#### User Login Failed
-
-- **Type:** `session.login_failed`
-- **Available Since:** May 20, 2026
-
-A user login attempt failed.
+| Event Type               | Display Name                 | Description                                       | Scope             | Available Since |
+| ------------------------ | ---------------------------- | ------------------------------------------------- | ----------------- | --------------- |
+| `user.twofactor_enabled` | User Enabled Two-Factor Auth | A user activated two-factor authentication.       | Organization only | April 5, 2026   |
+| `session.logged_in`      | User Logged In               | A user successfully logged into the organization. | Organization only | April 5, 2026   |
+| `session.logged_out`     | User Logged Out              | A user logged out of the organization.            | Organization only | April 5, 2026   |
+| `session.login_failed`   | User Login Failed            | A user login attempt failed.                      | Organization only | May 20, 2026    |
 
 ### User Management
 
-#### Accepted Invitation
-
-- **Type:** `invitation.accepted`
-- **Available Since:** May 20, 2026
-
-A user accepted an invitation to the organization.
-
-#### Default Project Access Granted
-
-- **Type:** `project.default_access_granted`
-- **Available Since:** May 20, 2026
-
-Default access for all users to a project was granted.
-
-#### Default Project Access Revoked
-
-- **Type:** `project.default_access_revoked`
-- **Available Since:** May 20, 2026
-
-Default access for all users to a project was revoked.
-
-#### Invited User to Organization
-
-- **Type:** `invitation.sent`
-- **Available Since:** May 20, 2026
-
-An invitation was sent to a new user.
-
-#### Team Added to Project
-
-- **Type:** `project.team_added`
-- **Available Since:** May 20, 2026
-
-A team was granted access to a project.
-
-#### Team Removed from Project
-
-- **Type:** `project.team_removed`
-- **Available Since:** May 20, 2026
-
-A team's project access was revoked.
-
-#### User Added to Organization
-
-- **Type:** `organization.user_added`
-- **Available Since:** May 20, 2026
-
-A user was added to the organization.
-
-#### User Added to Project
-
-- **Type:** `project.user_added`
-- **Available Since:** May 20, 2026
-
-A user was granted access to a project.
-
-#### User Removed from Organization
-
-- **Type:** `organization.user_removed`
-- **Available Since:** May 20, 2026
-
-A user was removed from the organization.
-
-#### User Removed from Project
-
-- **Type:** `project.user_removed`
-- **Available Since:** May 20, 2026
-
-A user's project access was revoked.
-
-#### User Role Changed
-
-- **Type:** `user.role_changed`
-- **Available Since:** May 20, 2026
-
-A user's role or permissions were modified.
+| Event Type                       | Display Name                   | Description                                            | Scope                    | Available Since |
+| -------------------------------- | ------------------------------ | ------------------------------------------------------ | ------------------------ | --------------- |
+| `invitation.accepted`            | Accepted Invitation            | A user accepted an invitation to the organization.     | Organization only        | May 20, 2026    |
+| `project.default_access_granted` | Default Project Access Granted | Default access for all users to a project was granted. | Project and organization | May 20, 2026    |
+| `project.default_access_revoked` | Default Project Access Revoked | Default access for all users to a project was revoked. | Project and organization | May 20, 2026    |
+| `invitation.sent`                | Invited User to Organization   | An invitation was sent to a new user.                  | Organization only        | May 20, 2026    |
+| `project.team_added`             | Team Added to Project          | A team was granted access to a project.                | Project and organization | May 20, 2026    |
+| `project.team_removed`           | Team Removed from Project      | A team's project access was revoked.                   | Project and organization | May 20, 2026    |
+| `organization.user_added`        | User Added to Organization     | A user was added to the organization.                  | Organization only        | May 20, 2026    |
+| `project.user_added`             | User Added to Project          | A user was granted access to a project.                | Project and organization | May 20, 2026    |
+| `organization.user_removed`      | User Removed from Organization | A user was removed from the organization.              | Organization only        | May 20, 2026    |
+| `project.user_removed`           | User Removed from Project      | A user's project access was revoked.                   | Project and organization | May 20, 2026    |
+| `user.role_changed`              | User Role Changed              | A user's role or permissions were modified.            | Project and organization | May 20, 2026    |
 
 ### Warehouse Sources
 
-#### Warehouse Source Created
-
-- **Type:** `warehouse_source.created`
-- **Available Since:** April 5, 2026
-
-A new warehouse data source was connected.
-
-#### Warehouse Source Deleted
-
-- **Type:** `warehouse_source.deleted`
-- **Available Since:** April 5, 2026
-
-A warehouse source connection was removed.
-
-#### Warehouse Source Sync Created
-
-- **Type:** `warehouse_source_sync.created`
-- **Available Since:** May 20, 2026
-
-A warehouse source sync job was created.
-
-#### Warehouse Source Sync Deleted
-
-- **Type:** `warehouse_source_sync.deleted`
-- **Available Since:** May 20, 2026
-
-A warehouse source sync job was deleted.
-
-#### Warehouse Source Sync Updated
-
-- **Type:** `warehouse_source_sync.updated`
-- **Available Since:** May 20, 2026
-
-Warehouse source sync configuration was modified.
-
-#### Warehouse Source Updated
-
-- **Type:** `warehouse_source.updated`
-- **Available Since:** April 5, 2026
-
-Warehouse source configuration was changed.
+| Event Type                      | Display Name                  | Description                                       | Scope                    | Available Since |
+| ------------------------------- | ----------------------------- | ------------------------------------------------- | ------------------------ | --------------- |
+| `warehouse_source.created`      | Warehouse Source Created      | A new warehouse data source was connected.        | Project and organization | April 5, 2026   |
+| `warehouse_source.deleted`      | Warehouse Source Deleted      | A warehouse source connection was removed.        | Project and organization | April 5, 2026   |
+| `warehouse_source_sync.created` | Warehouse Source Sync Created | A warehouse source sync job was created.          | Project and organization | May 20, 2026    |
+| `warehouse_source_sync.deleted` | Warehouse Source Sync Deleted | A warehouse source sync job was deleted.          | Project and organization | May 20, 2026    |
+| `warehouse_source_sync.updated` | Warehouse Source Sync Updated | Warehouse source sync configuration was modified. | Project and organization | May 20, 2026    |
+| `warehouse_source.updated`      | Warehouse Source Updated      | Warehouse source configuration was changed.       | Project and organization | April 5, 2026   |
