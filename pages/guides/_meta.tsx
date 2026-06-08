@@ -29,6 +29,17 @@ export default {
   "guides-by-use-case": "Guides by Use Case",
   "guides-by-workflow": "Guides by Workflow",
   "guides-by-topic": "Guides by Topic",
+   "solutions-and-workflows": {
+    type: "separator",
+    title: (
+      <div className={style.titleContainer}>
+        <SolutionsIcon /> WORKFLOWS
+      </div>
+    ),
+  },
+  "guides-by-use-case": "Guides by Use Case",
+  "guides-by-workflow": "Guides by Workflow",
+  "guides-by-topic": "Guides by Topic",
   "best-practices-and-playbooks": {
     type: "separator",
     title: (
