@@ -33,7 +33,7 @@ export default {
     type: "separator",
     title: (
       <div className={style.titleContainer}>
-        <MixpanelAIIcon /> MIXPANEL AI
+        <SolutionsIcon /> MIXPANEL AI
       </div>
     ),
   },
