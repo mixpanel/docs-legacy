@@ -1,5 +1,7 @@
-import { SolutionsIcon, PlaybooksIcon, DiscoverIcon, MixpanelAIIcon } from "../../components/svg/NavIcon";
+import { SolutionsIcon,PlaybooksIcon,DiscoverIcon } from "../../components/svg/NavIcon";
+
 import style from "../docs/sidebar.module.scss";
+
 export default {
   "discover-mixpanel": {
     type: "separator",
@@ -12,10 +14,10 @@ export default {
   "mixpanel-introduction": "Mixpanel Introduction",
   "self-guided-tours": "Self-Guided Tours",
   "changelog": {
-    title: "What's New? ↗",
-    href: "/changelogs",
+      title: "What's New? ↗",
+      href: "/changelogs",
     newWindow: true
-  },
+    },
   "solutions-and-workflows": {
     type: "separator",
     title: (
@@ -27,7 +29,7 @@ export default {
   "guides-by-use-case": "Guides by Use Case",
   "guides-by-workflow": "Guides by Workflow",
   "guides-by-topic": "Guides by Topic",
-  "mixpanel-ai": {
+    "mixpanel-ai": {
     type: "separator",
     title: (
       <div className={style.titleContainer}>
@@ -35,9 +37,9 @@ export default {
       </div>
     ),
   },
-"guides-by-use-case/empower-your-team/mixpanel-agent": "Mixpanel Agent",
-"guides-by-use-case/empower-your-team/mcp": "MCP",
-  "best-practices-and-playbooks": {
+  "guides-by-use-case/empower-your-team/mixpanel-agent": "Mixpanel Agent",
+  "guides-by-use-case/empower-your-team/mcp": "MCP",
+    "best-practices-and-playbooks": {
     type: "separator",
     title: (
       <div className={style.titleContainer}>
