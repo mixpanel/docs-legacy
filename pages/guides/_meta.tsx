@@ -37,8 +37,7 @@ export default {
       </div>
     ),
   },
-  "guides-by-use-case/empower-your-team/mixpanel-agent": "Mixpanel Agent",
-  "guides-by-use-case/empower-your-team/mcp": "MCP",
+  "mixpanel-introduction": "Mixpanel Introduction",
     "best-practices-and-playbooks": {
     type: "separator",
     title: (
