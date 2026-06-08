@@ -29,16 +29,7 @@ export default {
   "guides-by-use-case": "Guides by Use Case",
   "guides-by-workflow": "Guides by Workflow",
   "guides-by-topic": "Guides by Topic",
-    "mixpanel-ai": {
-    type: "separator",
-    title: (
-      <div className={style.titleContainer}>
-        <SolutionsIcon /> MIXPANEL AI
-      </div>
-    ),
-  },
-  "mixpanel-introduction": "Mixpanel Introduction",
-    "best-practices-and-playbooks": {
+  "best-practices-and-playbooks": {
     type: "separator",
     title: (
       <div className={style.titleContainer}>
