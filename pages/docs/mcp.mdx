@@ -228,6 +228,10 @@ The header would be: `Authorization: Bearer Basic bXktc2EuYWJjMTIzLm1wLXNlcnZpY2
   Treat the base64-encoded credentials like a password. Use environment variables or secret managers instead of hardcoding them in config files.
 </Callout>
 
+### Claude
+
+Service accounts are not supported through the Claude web connector. Use **Settings → Connectors → Add Custom Connector** with a [service account header](#generating-the-authorization-header) if your client supports it, or use [Claude Code](#claude-code) or [Claude Desktop](#claude-desktop) instead.
+
 ### Claude Code
 
 [Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
@@ -277,6 +281,58 @@ Open your config file via **Settings → Developer → Edit Config** and add the
 ```
 
 Restart Claude Desktop after saving the file.
+
+### ChatGPT
+
+Service accounts are not supported through the ChatGPT connector. Use a [different client](#claude-code) that supports custom headers instead.
+
+### Codex
+
+1. Go to **Settings → MCP Servers → + Add Server**
+2. Provide a name (e.g. Mixpanel) and select **Streamable HTTP**
+3. Enter your [MCP Server URL](#mcp-server-urls)
+4. Add the [authorization header](#generating-the-authorization-header) and click **Save**
+
+### Codex CLI
+
+Add the following to `~/.codex/config.toml` (use the EU or IN URL if needed):
+
+```toml
+[mcp_servers.mixpanel]
+url = "https://mcp.mixpanel.com/mcp"
+headers = { Authorization = "Bearer Basic <base64-encoded-credentials>" }
+```
+
+### Notion
+
+Service accounts are not supported through the Notion agent connector. Use a [different client](#claude-code) that supports custom headers instead.
+
+### Gemini CLI
+
+```bash
+gemini mcp add mixpanel npx -y mcp-remote https://mcp.mixpanel.com/mcp \
+  --header "Authorization:Bearer Basic <base64-encoded-credentials>"
+```
+
+Or edit `~/.gemini/settings.json` manually and add (use the EU or IN URL if needed):
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://mcp.mixpanel.com/mcp",
+        "--header", "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer Basic <base64-encoded-credentials>"
+      }
+    }
+  }
+}
+```
 
 ### Cursor
 
@@ -340,55 +396,9 @@ Add the following to `~/.codeium/windsurf/mcp_config.json` (use the EU or IN URL
 
 Fully quit and reopen Windsurf after saving the file.
 
-### Gemini CLI
+### Microsoft Copilot (JSON-configured clients)
 
-Edit `~/.gemini/settings.json` and add (use the EU or IN URL if needed):
-
-```json
-{
-  "mcpServers": {
-    "mixpanel": {
-      "command": "npx",
-      "args": [
-        "-y", "mcp-remote",
-        "https://mcp.mixpanel.com/mcp",
-        "--header", "Authorization:${AUTH_HEADER}"
-      ],
-      "env": {
-        "AUTH_HEADER": "Bearer Basic <base64-encoded-credentials>"
-      }
-    }
-  }
-}
-```
-
-### Other Clients
-
-Any MCP client that supports custom headers on HTTP connections can authenticate with a service account. Set the following header on requests to the [MCP Server URL](#mcp-server-urls):
-
-```
-Authorization: Bearer Basic <base64-encoded-credentials>
-```
-
-For clients that only support stdio transport, use [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) as a bridge:
-
-```json
-{
-  "mcpServers": {
-    "mixpanel": {
-      "command": "npx",
-      "args": [
-        "-y", "mcp-remote",
-        "https://mcp.mixpanel.com/mcp",
-        "--header", "Authorization:${AUTH_HEADER}"
-      ],
-      "env": {
-        "AUTH_HEADER": "Bearer Basic <base64-encoded-credentials>"
-      }
-    }
-  }
-}
-```
+Any client that supports the MCP JSON config format, including Microsoft Copilot, can connect using the same JSON snippet from the Cursor section above — adding the `headers` object with the [authorization header](#generating-the-authorization-header).
 
 ## Example Queries
 
