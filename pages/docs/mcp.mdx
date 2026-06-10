@@ -415,10 +415,6 @@ For clients that only support stdio transport, use `mcp-remote` as a bridge:
 }
 ```
 
-<Callout type="info">
-  **Note on `mcp-remote` headers:** Some clients have a known issue where spaces inside `args` get mangled. The workaround is to omit the space after the colon in the `--header` value (e.g., `"Authorization:${AUTH_HEADER}"`) and put the space-containing value in an environment variable.
-</Callout>
-
 ## Example Queries
 
 Once connected, try asking your AI assistant:
