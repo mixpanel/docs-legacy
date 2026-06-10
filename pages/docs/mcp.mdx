@@ -239,7 +239,12 @@ The header would be: `Authorization: Bearer Basic bXktc2EuYWJjMTIzLm1wLXNlcnZpY2
 
 ### Claude
 
-Service accounts are not supported through the Claude web connector. Use [Claude Code](#claude-code-1) or [Cursor](#cursor-1) instead.
+Use **Settings → Connectors → Add Custom Connector** and configure it with `mcp-remote` and the service account header:
+
+1. Set the server command to `npx`
+2. Set the arguments to `-y mcp-remote https://mcp.mixpanel.com/mcp --header "Authorization:Bearer Basic <base64-encoded-credentials>"`
+
+For EU or IN regions, replace the URL with your [MCP Server URL](#mcp-server-urls).
 
 ### Claude Code
 
@@ -270,7 +275,10 @@ Set `MIXPANEL_SA_TOKEN` to your base64-encoded credentials before starting Claud
 
 ### ChatGPT
 
-Service accounts are not supported through the ChatGPT connector. Use [Cursor](#cursor-1) or another client that supports custom headers instead.
+1. Go to **Settings → Connectors → Advanced** and enable Developer Mode
+2. Add a new connector — set the server command to `npx` and arguments to `-y mcp-remote https://mcp.mixpanel.com/mcp --header "Authorization:Bearer Basic <base64-encoded-credentials>"`
+
+For EU or IN regions, replace the URL with your [MCP Server URL](#mcp-server-urls).
 
 ### Codex
 
