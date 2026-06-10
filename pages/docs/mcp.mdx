@@ -230,61 +230,11 @@ The header would be: `Authorization: Bearer Basic bXktc2EuYWJjMTIzLm1wLXNlcnZpY2
 
 ### Claude
 
-Service accounts are not supported through the Claude web connector. Use **Settings → Connectors → Add Custom Connector** with a [service account header](#generating-the-authorization-header) if your client supports it, or use [Claude Code](#claude-code) or [Claude Desktop](#claude-desktop) instead.
-
-### Claude Code
-
-[Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
-
-Add the server with the `--header` flag (use the EU or IN URL if needed):
-
-```bash
-claude mcp add --transport http mixpanel https://mcp.mixpanel.com/mcp \
-  --header "Authorization: Bearer Basic <base64-encoded-credentials>"
-```
-
-Or add it to your `.mcp.json` file using an environment variable:
-
-```json
-{
-  "mcpServers": {
-    "mixpanel": {
-      "type": "http",
-      "url": "https://mcp.mixpanel.com/mcp",
-      "headers": {
-        "Authorization": "Bearer Basic ${MIXPANEL_SA_TOKEN}"
-      }
-    }
-  }
-}
-```
-
-Set `MIXPANEL_SA_TOKEN` to your base64-encoded credentials before starting Claude Code.
-
-### Claude Desktop
-
-[Claude Desktop MCP docs](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
-
-Open your config file via **Settings → Developer → Edit Config** and add the following (use the EU or IN URL if needed):
-
-```json
-{
-  "mcpServers": {
-    "mixpanel": {
-      "url": "https://mcp.mixpanel.com/mcp",
-      "headers": {
-        "Authorization": "Bearer Basic <base64-encoded-credentials>"
-      }
-    }
-  }
-}
-```
-
-Restart Claude Desktop after saving the file.
+Service accounts are not supported through the Claude web connector. Use [Cursor](#cursor-1) or another client that supports custom headers instead.
 
 ### ChatGPT
 
-Service accounts are not supported through the ChatGPT connector. Use a [different client](#claude-code) that supports custom headers instead.
+Service accounts are not supported through the ChatGPT connector. Use [Cursor](#cursor-1) or another client that supports custom headers instead.
 
 ### Codex
 
@@ -305,7 +255,7 @@ headers = { Authorization = "Bearer Basic <base64-encoded-credentials>" }
 
 ### Notion
 
-Service accounts are not supported through the Notion agent connector. Use a [different client](#claude-code) that supports custom headers instead.
+Service accounts are not supported through the Notion agent connector. Use [Cursor](#cursor-1) or another client that supports custom headers instead.
 
 ### Gemini CLI
 
@@ -338,7 +288,8 @@ Or edit `~/.gemini/settings.json` manually and add (use the EU or IN URL if need
 
 [Cursor MCP docs](https://cursor.com/docs/mcp)
 
-Add the following to `.cursor/mcp.json` (use the EU or IN URL if needed):
+1. Go to **Settings → Tools & MCP → New MCP Server** to open `~/.cursor/mcp.json`
+2. Add the following (use the EU or IN URL if needed):
 
 ```json
 {
@@ -353,48 +304,7 @@ Add the following to `.cursor/mcp.json` (use the EU or IN URL if needed):
 }
 ```
 
-### VS Code (GitHub Copilot)
-
-[VS Code MCP docs](https://code.visualstudio.com/docs/copilot/chat/mcp-servers)
-
-Add the following to `.vscode/mcp.json` (use the EU or IN URL if needed):
-
-```json
-{
-  "servers": {
-    "mixpanel": {
-      "type": "http",
-      "url": "https://mcp.mixpanel.com/mcp",
-      "headers": {
-        "Authorization": "Bearer Basic ${input:mixpanel-sa-token}"
-      }
-    }
-  }
-}
-```
-
-VS Code will securely prompt for the token value on first connection.
-
-### Windsurf
-
-[Windsurf MCP docs](https://docs.windsurf.com/windsurf/cascade/mcp)
-
-Add the following to `~/.codeium/windsurf/mcp_config.json` (use the EU or IN URL if needed):
-
-```json
-{
-  "mcpServers": {
-    "mixpanel": {
-      "serverUrl": "https://mcp.mixpanel.com/mcp",
-      "headers": {
-        "Authorization": "Bearer Basic ${env:MIXPANEL_SA_TOKEN}"
-      }
-    }
-  }
-}
-```
-
-Fully quit and reopen Windsurf after saving the file.
+3. Set the `MIXPANEL_SA_TOKEN` environment variable to your base64-encoded credentials
 
 ### Microsoft Copilot (JSON-configured clients)
 
