@@ -202,14 +202,14 @@ This outputs a base64-encoded string. The full header value is:
 Authorization: Bearer Basic <base64-encoded-credentials>
 ```
 
-For example, if your username is `my-sa.abc123.mp-service-account` and your secret is `mysecret`, run:
+For example, if your username is `my-sa.abc123.mp-service-account` and your secret is `my-secret`, run:
 
 ```bash
-echo -n "my-sa.abc123.mp-service-account:mysecret" | base64
-# Output: bXktc2EuYWJjMTIzLm1wLXNlcnZpY2UtYWNjb3VudDpteXNlY3JldA==
+echo -n "my-sa.abc123.mp-service-account:my-secret" | base64
+# Output: bXktc2EuYWJjMTIzLm1wLXNlcnZpY2UtYWNjb3VudDpteS1zZWNyZXQ=
 ```
 
-The header would be: `Authorization: Bearer Basic bXktc2EuYWJjMTIzLm1wLXNlcnZpY2UtYWNjb3VudDpteXNlY3JldA==`
+The header would be: `Authorization: Bearer Basic bXktc2EuYWJjMTIzLm1wLXNlcnZpY2UtYWNjb3VudDpteS1zZWNyZXQ=`
 
 <Callout type="warning">
   Treat the base64-encoded credentials like a password. Use environment variables or secret managers instead of hardcoding them in config files.
