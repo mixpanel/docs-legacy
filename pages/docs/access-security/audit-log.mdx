@@ -2,17 +2,17 @@ import { Callout } from "nextra/components";
 
 # Audit Log
 
-Mixpanel's Audit Log tracks activity within your organization and projects, providing visibility into who made changes, when they occurred, and what was modified. Audit log helps teams maintain security, troubleshoot issues, and meet compliance requirements.
+Mixpanel's Audit Log tracks activity within your organization and projects, providing visibility into who made changes, when they occurred, and what was modified. The Audit Log helps teams maintain security, troubleshoot issues, and meet compliance requirements.
 
 <Callout type="info">
-  Audit log is available on all plans. Free and Growth plans retain logs for 90
-  days. Enterprise plans retain logs for 2 years. See our [pricing
+  The Audit Log is available on all plans. Free and Growth plans retain logs for
+  90 days. Enterprise plans retain logs for 2 years. See our [pricing
   page](https://mixpanel.com/pricing/) for more details.
 </Callout>
 
 ## Accessing Audit Log
 
-Audit log can be accessed at two levels:
+The Audit Log can be accessed at two levels:
 
 - **Organization-level logs** — Found in Organization Settings. Accessible to organization admins and owners, these log all events across the organization, including user authentication, service account management, and more.
 - **Project-level logs** — Found in Project Settings. Accessible to project admins and owners, these logs include project-specific events like report creation and data exports.
@@ -31,7 +31,7 @@ See [Audit Log Reference](/docs/access-security/audit-log/audit-log-reference) f
 
 ## Exporting Audit Log
 
-You can export your audit log info to CSV or NDJSON (newline-delimited JSON) format for further analysis or archival purposes. The export will contain the raw data information for each event. CSV is convenient for spreadsheets and quick analysis, while NDJSON preserves the full nested structure of each event and is better suited for programmatic processing or ingestion into log pipelines.
+You can export your Audit Log info to CSV or NDJSON (newline-delimited JSON) format for further analysis or archival purposes. The export will contain the raw data information for each event. CSV is convenient for spreadsheets and quick analysis, while NDJSON preserves the full nested structure of each event and is better suited for programmatic processing or ingestion into log pipelines.
 
 1. **Navigate to the Audit Log** page in Organization Settings or Project Settings.
 2. **Click the Export button** and choose your format—**CSV** or **NDJSON**—from the dropdown to download the current view of the Audit Log.
@@ -46,14 +46,14 @@ You can export your audit log info to CSV or NDJSON (newline-delimited JSON) for
 
 ## FAQ
 
-#### Who can access Audit Log?
+#### Who can access the Audit Log?
 
-Only users with Admin or Owner roles in an organization or project can view the audit log for that organization or project. Custom roles can be configured to include audit log access as well.
+Only users with Admin or Owner roles in an organization or project can view the Audit Log for that organization or project. Custom roles can be configured to include Audit Log access as well.
 
-#### Can I filter Audit Log by event type or user?
+#### Can I filter the Audit Log by event type or user?
 
 Yes, the Audit Log interface provides filtering options to help you find specific events or actions by particular users.
 
-#### What's the difference between organization and project Audit Log?
+#### What's the difference between the Organization and Project Audit Logs?
 
-Most events appear in both places. Organization Audit Log contains additional organization-wide events like user authentication and service account creation. Project Audit Log is limited to project-specific events. The tables with a scope field say which audit log will contain the event. If there is not scope column in a table, the event should show up in both organization and project audit logs.
+Most events appear in both places. The Organization Audit Log contains additional organization-wide events like user authentication and service account creation. The Project Audit Log is limited to project-specific events. The tables with a scope field say which Audit Log will contain the event. If there is no scope column in a table, the event should show up in both the Organization and Project Audit Logs.
