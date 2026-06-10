@@ -59,6 +59,7 @@ export default {
     ),
   },
   "mixpanel-agent": "Mixpanel Agent",
+  "slack-bot": "Mixpanel Agent in Slack",
   "agentic-automations": "Agentic Automations",
   "root-cause-analysis": "Root Cause Analysis",
   "mcp": "MCP Server",
