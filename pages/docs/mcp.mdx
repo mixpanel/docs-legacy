@@ -175,6 +175,237 @@ Or edit `~/.gemini/settings.json` manually and add:
 
 Any client that supports the MCP JSON config format, including Microsoft Copilot, can connect using the same JSON snippet from the Cursor section above. The first time it connects it will prompt you to authorize with Mixpanel.
 
+## Service Account Authentication
+
+The setup instructions above use OAuth, which requires a user to sign in through a browser. If you need a headless connection — for CI/CD pipelines, automated agents, or shared team setups — you can authenticate with a [Mixpanel service account](/reference/Mixpanel%20APIs/authentication/service-accounts) instead.
+
+Service accounts authenticate via a static header, so no browser-based login is required. The service account's project permissions apply: it can only access projects it has been added to.
+
+### Prerequisites
+
+1. **Create a service account** in your [Organization settings](https://mixpanel.com/settings/org#serviceaccounts) or [Project settings](https://mixpanel.com/settings/project#serviceaccounts). You need Owner or Admin permissions to do this.
+2. **Save the username and secret** — you won't be able to view the secret again after creation.
+3. **Ensure the service account has access** to the projects you want to query via MCP.
+4. **MCP must be enabled** by an org admin in **Settings → Org → Overview**.
+
+### Generating the Authorization Header
+
+Encode the service account credentials as a base64 string and construct the authorization header:
+
+```bash
+echo -n "<username>:<secret>" | base64
+```
+
+This outputs a base64-encoded string. The full header value is:
+
+```
+Authorization: Bearer Basic <base64-encoded-credentials>
+```
+
+For example, if your username is `my-sa.abc123.mp-service-account` and your secret is `mysecret`, run:
+
+```bash
+echo -n "my-sa.abc123.mp-service-account:mysecret" | base64
+# Output: bXktc2EuYWJjMTIzLm1wLXNlcnZpY2UtYWNjb3VudDpteXNlY3JldA==
+```
+
+The header would be: `Authorization: Bearer Basic bXktc2EuYWJjMTIzLm1wLXNlcnZpY2UtYWNjb3VudDpteXNlY3JldA==`
+
+<Callout type="warning">
+  Treat the base64-encoded credentials like a password. Use environment variables or secret managers instead of hardcoding them in config files.
+</Callout>
+
+### Claude Code
+
+Add the server with the `--header` flag (use the EU or IN URL if needed):
+
+```bash
+claude mcp add --transport http mixpanel https://mcp.mixpanel.com/mcp \
+  --header "Authorization: Bearer Basic <base64-encoded-credentials>"
+```
+
+Or add it to your `.mcp.json` file using an environment variable:
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "type": "http",
+      "url": "https://mcp.mixpanel.com/mcp",
+      "headers": {
+        "Authorization": "Bearer Basic ${MIXPANEL_SA_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+Set `MIXPANEL_SA_TOKEN` to your base64-encoded credentials before starting Claude Code.
+
+### Claude Desktop
+
+Add the following to your Claude Desktop config file (`claude_desktop_config.json`). Use the EU or IN URL if needed:
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "type": "http",
+      "url": "https://mcp.mixpanel.com/mcp",
+      "headers": {
+        "Authorization": "Bearer Basic <base64-encoded-credentials>"
+      }
+    }
+  }
+}
+```
+
+Restart Claude Desktop after saving the file.
+
+### Cursor
+
+Cursor supports Streamable HTTP natively. Add the following to `.cursor/mcp.json` (use the EU or IN URL if needed):
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "url": "https://mcp.mixpanel.com/mcp",
+      "headers": {
+        "Authorization": "Bearer Basic ${env:MIXPANEL_SA_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+### VS Code (GitHub Copilot)
+
+Add the following to `.vscode/mcp.json` (use the EU or IN URL if needed):
+
+```json
+{
+  "servers": {
+    "mixpanel": {
+      "type": "http",
+      "url": "https://mcp.mixpanel.com/mcp",
+      "headers": {
+        "Authorization": "Bearer Basic ${input:mixpanel-sa-token}"
+      }
+    }
+  }
+}
+```
+
+VS Code will securely prompt for the token value on first connection.
+
+### Windsurf
+
+Add the following to `~/.codeium/windsurf/mcp_config.json` (use the EU or IN URL if needed):
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "serverUrl": "https://mcp.mixpanel.com/mcp",
+      "headers": {
+        "Authorization": "Bearer Basic ${env:MIXPANEL_SA_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+Fully quit and reopen Windsurf after saving the file.
+
+### Codex CLI
+
+Add the following to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.mixpanel]
+url = "https://mcp.mixpanel.com/mcp"
+```
+
+Then use `mcp-remote` to connect with the service account header:
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://mcp.mixpanel.com/mcp",
+        "--header", "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer Basic <base64-encoded-credentials>"
+      }
+    }
+  }
+}
+```
+
+### Gemini CLI
+
+```bash
+gemini mcp add mixpanel npx -y mcp-remote https://mcp.mixpanel.com/mcp \
+  --header "Authorization:Bearer Basic <base64-encoded-credentials>"
+```
+
+Or edit `~/.gemini/settings.json` manually:
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://mcp.mixpanel.com/mcp",
+        "--header", "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer Basic <base64-encoded-credentials>"
+      }
+    }
+  }
+}
+```
+
+### Other Clients
+
+Any MCP client that supports custom headers on HTTP connections can authenticate with a service account. Set the following header on requests to the [MCP Server URL](#mcp-server-urls):
+
+```
+Authorization: Bearer Basic <base64-encoded-credentials>
+```
+
+For clients that only support stdio transport, use `mcp-remote` as a bridge:
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://mcp.mixpanel.com/mcp",
+        "--header", "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer Basic <base64-encoded-credentials>"
+      }
+    }
+  }
+}
+```
+
+<Callout type="info">
+  **Note on `mcp-remote` headers:** Some clients have a known issue where spaces inside `args` get mangled. The workaround is to omit the space after the colon in the `--header` value (e.g., `"Authorization:${AUTH_HEADER}"`) and put the space-containing value in an environment variable.
+</Callout>
+
 ## Example Queries
 
 Once connected, try asking your AI assistant:
