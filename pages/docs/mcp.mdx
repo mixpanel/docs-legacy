@@ -89,6 +89,15 @@ Once enabled, any Mixpanel user in your organization can connect. Users authenti
 
 ## Connecting to the MCP Server
 
+Mixpanel's MCP server supports two authentication methods:
+
+- **OAuth** — Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor.
+- **Service Accounts** *(Beta)* — A static credential header with no browser login required. Best for CI/CD pipelines, automated agents, and shared team setups.
+
+Choose the method that fits your use case below.
+
+## Connecting with OAuth
+
 ### Claude
 
 [Add Mixpanel to Claude](https://claude.ai/directory/connectors/29d60a67-6f16-489b-8a1e-efdcece8d1f6) and complete the Mixpanel OAuth flow.
@@ -175,11 +184,15 @@ Or edit `~/.gemini/settings.json` manually and add:
 
 Any client that supports the MCP JSON config format, including Microsoft Copilot, can connect using the same JSON snippet from the Cursor section above. The first time it connects it will prompt you to authorize with Mixpanel.
 
-## Service Account Authentication
+## Connecting with Service Accounts
 
-The setup instructions above use OAuth, which requires a user to sign in through a browser. If you need a headless connection — for CI/CD pipelines, automated agents, or shared team setups — you can authenticate with a [Mixpanel service account](/reference/Mixpanel%20APIs/authentication/service-accounts) instead.
+<Callout type="warning">
+  **Beta.** Service account authentication for MCP is in beta. The interface may change.
+</Callout>
 
-Service accounts authenticate via a static header, so no browser-based login is required. The service account's project permissions apply: it can only access projects it has been added to.
+[Service accounts](/reference/Mixpanel%20APIs/authentication/service-accounts) are non-human Mixpanel users designed for scripts, back-end services, and automated workflows. They authenticate via a static header — no browser-based login is required.
+
+Use service accounts when you need a headless MCP connection, such as CI/CD pipelines, automated agents, or shared team setups. The service account's project permissions apply: it can only access projects it has been added to.
 
 ### Prerequisites
 
