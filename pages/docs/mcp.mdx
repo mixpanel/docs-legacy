@@ -230,6 +230,8 @@ The header would be: `Authorization: Bearer Basic bXktc2EuYWJjMTIzLm1wLXNlcnZpY2
 
 ### Claude Code
 
+[Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
+
 Add the server with the `--header` flag (use the EU or IN URL if needed):
 
 ```bash
@@ -257,13 +259,14 @@ Set `MIXPANEL_SA_TOKEN` to your base64-encoded credentials before starting Claud
 
 ### Claude Desktop
 
-Add the following to your Claude Desktop config file (`claude_desktop_config.json`). Use the EU or IN URL if needed:
+[Claude Desktop MCP docs](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
+
+Open your config file via **Settings → Developer → Edit Config** and add the following (use the EU or IN URL if needed):
 
 ```json
 {
   "mcpServers": {
     "mixpanel": {
-      "type": "http",
       "url": "https://mcp.mixpanel.com/mcp",
       "headers": {
         "Authorization": "Bearer Basic <base64-encoded-credentials>"
@@ -277,7 +280,9 @@ Restart Claude Desktop after saving the file.
 
 ### Cursor
 
-Cursor supports Streamable HTTP natively. Add the following to `.cursor/mcp.json` (use the EU or IN URL if needed):
+[Cursor MCP docs](https://cursor.com/docs/mcp)
+
+Add the following to `.cursor/mcp.json` (use the EU or IN URL if needed):
 
 ```json
 {
@@ -293,6 +298,8 @@ Cursor supports Streamable HTTP natively. Add the following to `.cursor/mcp.json
 ```
 
 ### VS Code (GitHub Copilot)
+
+[VS Code MCP docs](https://code.visualstudio.com/docs/copilot/chat/mcp-servers)
 
 Add the following to `.vscode/mcp.json` (use the EU or IN URL if needed):
 
@@ -314,6 +321,8 @@ VS Code will securely prompt for the token value on first connection.
 
 ### Windsurf
 
+[Windsurf MCP docs](https://docs.windsurf.com/windsurf/cascade/mcp)
+
 Add the following to `~/.codeium/windsurf/mcp_config.json` (use the EU or IN URL if needed):
 
 ```json
@@ -331,43 +340,9 @@ Add the following to `~/.codeium/windsurf/mcp_config.json` (use the EU or IN URL
 
 Fully quit and reopen Windsurf after saving the file.
 
-### Codex CLI
-
-Add the following to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.mixpanel]
-url = "https://mcp.mixpanel.com/mcp"
-```
-
-Then use `mcp-remote` to connect with the service account header:
-
-```json
-{
-  "mcpServers": {
-    "mixpanel": {
-      "command": "npx",
-      "args": [
-        "-y", "mcp-remote",
-        "https://mcp.mixpanel.com/mcp",
-        "--header", "Authorization:${AUTH_HEADER}"
-      ],
-      "env": {
-        "AUTH_HEADER": "Bearer Basic <base64-encoded-credentials>"
-      }
-    }
-  }
-}
-```
-
 ### Gemini CLI
 
-```bash
-gemini mcp add mixpanel npx -y mcp-remote https://mcp.mixpanel.com/mcp \
-  --header "Authorization:Bearer Basic <base64-encoded-credentials>"
-```
-
-Or edit `~/.gemini/settings.json` manually:
+Edit `~/.gemini/settings.json` and add (use the EU or IN URL if needed):
 
 ```json
 {
@@ -395,7 +370,7 @@ Any MCP client that supports custom headers on HTTP connections can authenticate
 Authorization: Bearer Basic <base64-encoded-credentials>
 ```
 
-For clients that only support stdio transport, use `mcp-remote` as a bridge:
+For clients that only support stdio transport, use [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) as a bridge:
 
 ```json
 {
