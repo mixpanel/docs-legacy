@@ -31,10 +31,10 @@ See [Audit Log Reference](/docs/access-security/audit-log/audit-log-reference) f
 
 ## Exporting Audit Log
 
-You can export your audit log info to CSV format for further analysis or archival purposes. The export will contain the raw data information for each event.
+You can export your audit log info to CSV or NDJSON (newline-delimited JSON) format for further analysis or archival purposes. The export will contain the raw data information for each event. CSV is convenient for spreadsheets and quick analysis, while NDJSON preserves the full nested structure of each event and is better suited for programmatic processing or ingestion into log pipelines.
 
 1. **Navigate to the Audit Log** page in Organization Settings or Project Settings.
-2. **Click the CSV Export button** to download the current view of Audit Log.
+2. **Click the Export button** and choose your format—**CSV** or **NDJSON**—from the dropdown to download the current view of the Audit Log.
 3. The export includes all visible events within the selected time range.
 
 ## Limitations
