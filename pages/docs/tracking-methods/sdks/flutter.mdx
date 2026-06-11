@@ -557,7 +557,19 @@ mixpanel.setServerURL("https://api-eu.mixpanel.com");
 
 ### India Data Residency
 
-Route data to Mixpanel's India servers by setting the `serverURL` property after initializing the client.
+Route data to Mixpanel's India servers by passing the `serverURL` parameter when initializing the client. This ensures every request is routed to the correct region from the very first event.
+
+**Example Usage**
+```dart
+// route data to Mixpanel's India domain at initialization
+mixpanel = await Mixpanel.init(
+  "YOUR_PROJECT_TOKEN",
+  trackAutomaticEvents: false,
+  serverURL: "https://api-in.mixpanel.com",
+);
+```
+
+Alternatively, you can set the `serverURL` property after initializing the client.
 
 **Example Usage**
 ```dart
