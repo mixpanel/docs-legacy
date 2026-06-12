@@ -154,6 +154,10 @@ This data lets you easily discover the parts of your implementation that are mos
 Only project owners may block and unblock data from the Lexicon. Learn more about [Roles and Permissions](/docs/orgs-and-projects/roles-and-permissions).
 </Callout>
 
+<Callout type="info">
+Previously, Block was called Drop.
+</Callout>
+
 In Lexicon, you can intercept and block incoming events or properties. Mixpanel won’t store any **new data** for the event or property you select to block. **Warning: You cannot recover event data after you block it.**
 
 When an event is blocked, all events of that type that have previously been ingested (before blocking it) will still show in the interface. Only project owners can block events and properties. **Note: It takes a few hours for Mixpanel to process the blocked event.**
