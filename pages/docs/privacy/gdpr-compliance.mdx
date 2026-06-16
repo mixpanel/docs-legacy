@@ -1,3 +1,5 @@
+import { Callout } from 'nextra/components'
+
 # GDPR Compliance
 
 ## Supporting Data Subject Rights
@@ -20,9 +22,14 @@ Mixpanel collects information about how customers use the product, and uses this
 
 ## Data Retention Policy
 
+
 As the processor of its customers’ data and to protect the privacy of information it stores, Mixpanel holds data no longer than is needed to provide its services. To further support this, Mixpanel has implemented the following data retention policy:
 
 Section 1. Events are automatically deleted after 2\* years on an ongoing basis from all projects.
+
+<Callout type="info">
+  On August 1st, 2026, Mixpanel is moving existing Free and Growth plan customers to a 2-year default data retention window. If you need to keep data older than 2 years, export it before July 31st using the [Export API](https://developer.mixpanel.com/reference/raw-event-export) or [Data Pipelines](/docs/data-pipelines). If you regularly send historical data (backfills), note that events will now count toward your billing when Mixpanel ingests them, not when they occurred. Reach out to support@mixpanel.com with any questions.
+</Callout>
 
 - The start of the retention period is the date that is transferred to Mixpanel with an Event (i.e., the “Event Date”), which typically corresponds to the date a user completed an action on a web or mobile application. In the event that an Event Date is not transferred to Mixpanel with an Event by our Customer, the Event Date is recorded as the date we received the Event.
 - \*As of September 1, 2025, Mixpanel's event retention period is 2 years. If your project was created prior to September 1, 2025 the retention period is 5 years; provided, that your project retention period will be reduced to 2 years in the event that you modify your plan or move to Mixpanel's Free Plan.
