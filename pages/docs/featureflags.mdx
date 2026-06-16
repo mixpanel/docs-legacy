@@ -251,7 +251,7 @@ NOTE: Cohort membership is refreshed every 2 hours when targeting anything aside
 
 **Rate Limits**
 
-Feature Flag APIs are rate limited to **500 requests per minute per IP address**. Requests exceeding this limit will receive a `429 Too Many Requests` response.
+Feature Flag APIs for **Client SDKs** are rate limited to **500 requests per minute per IP address**. Requests exceeding this limit will receive a `429 Too Many Requests` response.
 
 ## Implementation
 Feature Flagging is currently supported on a subset of Mixpanel client and server SDK's. There are two modes for using feature flags. Remote evaluation is available for both client and server SDKs whereas local evaluation is available for server SDKs.
