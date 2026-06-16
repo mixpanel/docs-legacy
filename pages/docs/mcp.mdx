@@ -89,12 +89,30 @@ Once enabled, any Mixpanel user in your organization can connect. Users authenti
 
 ## Connecting to the MCP Server
 
+Mixpanel's MCP server supports two authentication methods:
+
+- **OAuth** — Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor.
+- **Service Accounts** *(Beta)* — A static credential header with no browser login required. Best for CI/CD pipelines, automated agents, and shared team setups.
+
+Choose the method that fits your use case below.
+
+## Connecting with OAuth
+
 ### Claude
 
 [Add Mixpanel to Claude](https://claude.ai/directory/connectors/29d60a67-6f16-489b-8a1e-efdcece8d1f6) and complete the Mixpanel OAuth flow.
 
 For EU or IN regions, use **Settings → Connectors → Add Custom Connector** instead, and enter your [MCP Server URL](#mcp-server-urls).
 
+### Claude Code
+
+[Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
+
+```bash
+claude mcp add --transport http mixpanel https://mcp.mixpanel.com/mcp
+```
+
+Then authenticate by running `/mcp` inside Claude Code and completing the Mixpanel OAuth flow in your browser.
 
 ### ChatGPT
 
@@ -174,6 +192,172 @@ Or edit `~/.gemini/settings.json` manually and add:
 ### Microsoft Copilot (JSON-configured clients)
 
 Any client that supports the MCP JSON config format, including Microsoft Copilot, can connect using the same JSON snippet from the Cursor section above. The first time it connects it will prompt you to authorize with Mixpanel.
+
+## Connecting with Service Accounts
+
+<Callout type="warning">
+  **Beta.** Service account authentication for MCP is in beta. The interface may change.
+</Callout>
+
+[Service accounts](/reference/Mixpanel%20APIs/authentication/service-accounts) are non-human Mixpanel users designed for scripts, back-end services, and automated workflows. They authenticate via a static header — no browser-based login is required.
+
+Use service accounts when you need a headless MCP connection, such as CI/CD pipelines, automated agents, or shared team setups. The service account's project permissions apply: it can only access projects it has been added to.
+
+### Prerequisites
+
+1. **Create a service account** in your [Organization settings](https://mixpanel.com/settings/org#serviceaccounts) or [Project settings](https://mixpanel.com/settings/project#serviceaccounts). You need Owner or Admin permissions to do this.
+2. **Save the username and secret** — you won't be able to view the secret again after creation.
+3. **Ensure the service account has access** to the projects you want to query via MCP.
+4. **MCP must be enabled** by an org admin in **Settings → Org → Overview**.
+
+### Generating the Authorization Header
+
+Encode the service account credentials as a base64 string and construct the authorization header:
+
+```bash
+echo -n "<username>:<secret>" | base64
+```
+
+This outputs a base64-encoded string. The full header value is:
+
+```
+Authorization: Bearer Basic <base64-encoded-credentials>
+```
+
+For example, if your username is `my-sa.abc123.mp-service-account` and your secret is `my-secret`, run:
+
+```bash
+echo -n "my-sa.abc123.mp-service-account:my-secret" | base64
+# Output: bXktc2EuYWJjMTIzLm1wLXNlcnZpY2UtYWNjb3VudDpteS1zZWNyZXQ=
+```
+
+The header would be: `Authorization: Bearer Basic bXktc2EuYWJjMTIzLm1wLXNlcnZpY2UtYWNjb3VudDpteS1zZWNyZXQ=`
+
+<Callout type="warning">
+  Treat the base64-encoded credentials like a password. Use environment variables or secret managers instead of hardcoding them in config files.
+</Callout>
+
+### Claude
+
+[Claude Desktop MCP docs](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
+
+Open your config file via **Settings → Developer → Edit Config** and add the following (use the EU or IN URL if needed):
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "url": "https://mcp.mixpanel.com/mcp",
+      "headers": {
+        "Authorization": "Bearer Basic <base64-encoded-credentials>"
+      }
+    }
+  }
+}
+```
+
+Restart Claude Desktop after saving the file.
+
+### Claude Code
+
+[Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
+
+```bash
+claude mcp add --transport http mixpanel https://mcp.mixpanel.com/mcp \
+  --header "Authorization: Bearer Basic <base64-encoded-credentials>"
+```
+
+Or add it to your `.mcp.json` file using an environment variable:
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "type": "http",
+      "url": "https://mcp.mixpanel.com/mcp",
+      "headers": {
+        "Authorization": "Bearer Basic ${MIXPANEL_SA_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+Set `MIXPANEL_SA_TOKEN` to your base64-encoded credentials before starting Claude Code.
+
+### Codex
+
+1. Go to **Settings → MCP Servers → + Add Server**
+2. Provide a name (e.g. Mixpanel) and select **Streamable HTTP**
+3. Enter your [MCP Server URL](#mcp-server-urls)
+4. Add the [authorization header](#generating-the-authorization-header) and click **Save**
+
+### Codex CLI
+
+Add the following to `~/.codex/config.toml` (use the EU or IN URL if needed):
+
+```toml
+[mcp_servers.mixpanel]
+url = "https://mcp.mixpanel.com/mcp"
+headers = { Authorization = "Bearer Basic <base64-encoded-credentials>" }
+```
+
+### Notion
+
+Service accounts are not supported through the Notion agent connector. Use [Cursor](#cursor-1) or another client that supports custom headers instead.
+
+### Gemini CLI
+
+```bash
+gemini mcp add mixpanel npx -y mcp-remote https://mcp.mixpanel.com/mcp \
+  --header "Authorization:Bearer Basic <base64-encoded-credentials>"
+```
+
+Or edit `~/.gemini/settings.json` manually and add (use the EU or IN URL if needed):
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://mcp.mixpanel.com/mcp",
+        "--header", "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer Basic <base64-encoded-credentials>"
+      }
+    }
+  }
+}
+```
+
+### Cursor
+
+[Cursor MCP docs](https://cursor.com/docs/mcp)
+
+1. Go to **Settings → Tools & MCP → New MCP Server** to open `~/.cursor/mcp.json`
+2. Add the following (use the EU or IN URL if needed):
+
+```json
+{
+  "mcpServers": {
+    "mixpanel": {
+      "url": "https://mcp.mixpanel.com/mcp",
+      "headers": {
+        "Authorization": "Bearer Basic ${env:MIXPANEL_SA_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+3. Set the `MIXPANEL_SA_TOKEN` environment variable to your base64-encoded credentials
+
+### Microsoft Copilot (JSON-configured clients)
+
+Any client that supports the MCP JSON config format, including Microsoft Copilot, can connect using the same JSON snippet from the Cursor section above — adding the `headers` object with the [authorization header](#generating-the-authorization-header).
 
 ## Example Queries
 
