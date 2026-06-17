@@ -10,7 +10,7 @@ Headless changes that. It's a Python SDK that gives you direct, code-level acces
 Headless doesn't replace the Mixpanel you already use. It extends it. Think of Mixpanel as a single data layer, now accessible through multiple interfaces depending on what you're building and where you're working:
 
 - **Mixpanel Agent** is for exploration inside the product. Ask a question in plain language, get an answer from your data. No code required.
-- **Mixpanel MCP** is for AI tools. Connect Claude, ChatGPT, Gemini, Cursor, and [other supported tools](https://docs.mixpanel.com/docs/mcp) to your Mixpanel project and query it from your existing AI workflow.
+- **Mixpanel MCP** is for AI tools. Connect Claude, ChatGPT, Gemini, Cursor, and [other supported tools](/docs/mcp) to your Mixpanel project and query it from your existing AI workflow.
 - **Mixpanel Headless** is for builders. Write Python that reads and acts on your Mixpanel data.
 
 The same retention curve, the same funnel, the same cohort: available through whichever interface fits the job. What's new isn't the data. It's the surface area.
@@ -22,7 +22,7 @@ At its core, Headless is a typed Python SDK. You authenticate once, instantiate 
 Here's what makes it different from querying the REST API directly:
 
 - **Typed results.** You get structured objects back, not raw JSON. Funnel results have `.overall_conversion_rate`. Retention results have a cohort-shaped DataFrame. You don't parse. You use.
-- **Built-in discovery.** Before writing a query, you can inspect the project: list events, enumerate properties and their values, browse cohorts and dashboards. This matters especially when building agents that need to understand a project's shape before querying it.
+- **Built-in discovery.** Before writing a query, you can inspect the project: list events, enumerate properties and their values, browse cohorts and boards. This matters especially when building agents that need to understand a project's shape before querying it.
 - **Full product surface.** MCP exposes around 30 curated tools designed for natural-language sessions. Headless exposes everything: every report type, every configuration, every asset. If Mixpanel can do it, Headless can express it in code.
 
 See the [Headless documentation](https://mixpanel.github.io/mixpanel-headless/) for the full picture.
@@ -33,7 +33,7 @@ Headless is the right tool when you're writing Python and need programmatic acce
 
 **Automating repetitive analysis.**
 
-If you're building the same report week over week, a script can do it for you. Query the data, format the output, send it to Slack or email. No dashboard required.
+If you're building the same report week over week, a script can do it for you. Query the data, format the output, send it to Slack or email. No board required.
 
 **Feeding AI agents.**
 
@@ -53,7 +53,9 @@ For teams where Lexicon maintenance has slipped, Headless gives you the tools to
 
 Query multiple projects in the same script. Useful for organizations managing several products, regions, or environments from a single codebase.
 
-If you want to query Mixpanel from a chat interface rather than code, [Mixpanel MCP](/guides/guides-by-use-case/empower-your-team/mcp) is the better fit. For AI-assisted analysis inside Mixpanel itself, see [Mixpanel Agent](/guides/guides-by-use-case/empower-your-team/mixpanel-agent).
+<Callout type="info">
+  If you want to query Mixpanel from a chat interface rather than code, [Mixpanel MCP](/guides/guides-by-use-case/empower-your-team/mcp) is the better fit. For AI-assisted analysis inside Mixpanel itself, see [Mixpanel Agent](/guides/guides-by-use-case/empower-your-team/mixpanel-agent).
+</Callout>
 
 ## What's next
 
@@ -63,4 +65,4 @@ The direction is toward a fully agentic analytics layer: a Mixpanel that doesn't
   **Early access:** Headless is in early access. The current rate limit is 60 requests per 60 minutes. Keep this in mind when designing workflows that run at scale or on a tight schedule. The API is under active development; expect changes before 1.0.
 </Callout>
 
-👉 **Ready to build?** [Request access](https://mixpanel.com/ai/headless), then start with the [installation](https://mixpanel.github.io/mixpanel-headless/getting-started/installation/) and [quickstart](https://mixpanel.github.io/mixpanel-headless/getting-started/quickstart/) guides to get credentials and your first query running. For use case patterns and reference implementations, see [headless.mixpanel.org](https://headless.mixpanel.org).
+👉 **Ready to build?** [Request access](https://mixpanel.com/ai/headless), then start with the [installation](https://mixpanel.github.io/mixpanel-headless/getting-started/installation/) and [quickstart](https://mixpanel.github.io/mixpanel-headless/getting-started/quickstart/) guides to get credentials and your first query running.
