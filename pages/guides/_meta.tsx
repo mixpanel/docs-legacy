@@ -56,7 +56,6 @@ export default {
     title: "MCP Integration",
     href: "/guides/guides-by-use-case/empower-your-team/mcp/integrations",
     newWindow: false
-  },
     },
   "mixpanel-headless": {
       title: "Use Mixpanel Headless",
