@@ -31,15 +31,15 @@ See the [Headless documentation](https://mixpanel.github.io/mixpanel-headless/) 
 
 Headless is the right tool when you're writing Python and need programmatic access to Mixpanel data. Below are a few patterns where it fits well.
 
-**Automating repetitive analysis.**
+### Automating repetitive analysis.
 
 If you're building the same report week over week, a script can do it for you. Query the data, format the output, send it to Slack or email. No board required.
 
-**Feeding AI agents.**
+### Feeding AI agents.
 
 Agents need a surface they can query without human mediation. Headless gives them typed access to the full Mixpanel product. An agent can discover what events exist, run the right query, interpret the result, and take action, all in code.
 
-**Keeping Lexicon in sync.**
+### Keeping Lexicon in sync.
 
 Every Mixpanel project has a [Lexicon](/docs/data-governance/lexicon): a dictionary of events and properties with descriptions, ownership, status, and type metadata.
 
@@ -49,7 +49,7 @@ Tracking plan changes propagate automatically. New events get described on deplo
 
 For teams where Lexicon maintenance has slipped, Headless gives you the tools to automate it. See the [Data Governance docs](https://mixpanel.github.io/mixpanel-headless/guide/data-governance/) for implementation details.
 
-**Cross-project tooling.**
+### Cross-project tooling.
 
 Query multiple projects in the same script. Useful for organizations managing several products, regions, or environments from a single codebase.
 
