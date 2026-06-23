@@ -51,7 +51,7 @@ jobs:
           fi
 
       - name: Push docs to version 🚀
-        uses: readmeio/rdme@5d702394cb1fd1dc3fab6e0769b44b56c9d425d1 # rdme version 10.6.0
+        uses: readmeio/rdme@ec5cd68823bff400ae286b6698c29f81e21f08d6 # rdme version 10.9.0
         with:
           rdme: reference upload ./reference --key=${{ secrets.README_API_KEY }} --branch=3.27-pr-${{ github.event.number }}
 
