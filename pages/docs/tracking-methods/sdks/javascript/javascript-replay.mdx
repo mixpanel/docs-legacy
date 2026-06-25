@@ -576,6 +576,9 @@ mixpanel.init('MIXPANEL-PROJECT-TOKEN', {
           $device_id: rudderAnonymousId,
           distinct_id: '$device:' + rudderAnonymousId,
         });
+        	// Enable heatmap data now that the correct device_id is registered.
+        // Remove this line if you are not using heatmaps.
+        
         mixpanel.set_config({ record_heatmap_data: true });
       }
  
