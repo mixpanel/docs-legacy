@@ -1,4 +1,4 @@
 export default {
-    "group-analytics-implementation": "Implementation",
-    "group-analytics-faq": "FAQ"
+    "hierarchical-groups": "Hierarchical Groups",
+    "standard-group-analytics": "Standard Groups"
 }
